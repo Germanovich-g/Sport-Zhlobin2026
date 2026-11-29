@@ -68,10 +68,15 @@ a { text-decoration: none; color: inherit; }
 .btn--ghost:hover { background: #fff; color: var(--secondary); border-color: #fff; }
 
 /* ============================================================
-   СЕКЦИИ
+   СЕКЦИИ И ИХ ФОНЫ
    ============================================================ */
-.section { padding: 85px 0; background-color: var(--bg); }
-.section--alt { background-color: var(--bg-alt); }
+.section { padding: 85px 0; background-color: transparent; }
+.section--alt { background-color: transparent; }
+
+/* Применяем цвета ТОЛЬКО для главной страницы */
+#page-home .section { background-color: #f0f7ff; }
+#page-home .section--alt { background-color: #e6f0fa; }
+
 .section__title { color: var(--text); font-size: clamp(2rem, 4vw, 3rem); text-align: center; margin-bottom: 50px; font-weight: 900; }
 .section__title::after { content: ""; display: block; width: 66px; height: 5px; border-radius: 10px; background: var(--gradient-sport); margin: 15px auto 0; }
 
