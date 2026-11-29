@@ -221,8 +221,8 @@ body:has(.sport-hammer) { background: linear-gradient(rgba(245, 248, 255, 0.6), 
 /* ============================================================
    ИНДИВИДУАЛЬНЫЕ ФОНЫ ДЛЯ КОМАНД
    ============================================================ */
-body:has(.team-metallurg) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('metalyrefon.jpg') center/cover fixed no-repeat; }
-[data-theme="dark"] body:has(.team-metallurg) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('metalyrefon.jpg') center/cover fixed no-repeat; }
+body:has(.team-metallurg) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('metalyrgfon.jpg') center/cover fixed no-repeat; }
+[data-theme="dark"] body:has(.team-metallurg) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('metalyrgfon.jpg') center/cover fixed no-repeat; }
 
 body:has(.team-iskra) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('iskrafon.jpg') center/cover fixed no-repeat; }
 [data-theme="dark"] body:has(.team-iskra) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('iskrafon.jpg') center/cover fixed no-repeat; }
