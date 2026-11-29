@@ -2894,15 +2894,6 @@ if (navToggle && mainNav) {
     navToggle.classList.toggle('is-active');
   });
 }
-// Исправление для мобильного меню: сбрасываем состояние при загрузке
-window.addEventListener('pageshow', function() {
-  const btn = document.getElementById('navToggle');
-  const nav = document.getElementById('mainNav');
-  if (btn && nav) {
-    btn.classList.remove('is-active');
-    nav.classList.remove('is-open');
-  }
-});
 // ============================================================
 // ТЕСТЫ: РЕНДЕР И ЗАПУСК
 // ============================================================
