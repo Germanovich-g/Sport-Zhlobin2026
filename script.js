@@ -3267,3 +3267,13 @@ document.addEventListener('click', function(e) {
     }
   }
 });
+// ============================================================
+// ЗАКРЫТИЕ МЕНЮ ПРИ КЛИКЕ НА ССЫЛКУ
+// ============================================================
+document.addEventListener('click', function(e) {
+  const link = e.target.closest('.nav a');
+  if (link) {
+    const nav = document.getElementById('mainNav');
+    if (nav) nav.style.display = 'none';
+  }
+});
