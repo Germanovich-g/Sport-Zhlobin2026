@@ -248,7 +248,21 @@ body:has(.obj-stadium) { background: linear-gradient(rgba(245, 248, 255, 0.6), r
 body:has(.obj-led) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('led.jpg') center/cover fixed no-repeat; }
 [data-theme="dark"] body:has(.obj-led) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('led.jpg') center/cover fixed no-repeat; }
 
-/* ... и так далее для остальных объектов (dvor, pool, rowing, ski-track, sdyushor) ... */
+/* Фоны для остальных объектов */
+body:has(.obj-dvor) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('dvor.jpg') center/cover fixed no-repeat; }
+[data-theme="dark"] body:has(.obj-dvor) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('dvor.jpg') center/cover fixed no-repeat; }
+
+body:has(.obj-pool) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('pool.jpg') center/cover fixed no-repeat; }
+[data-theme="dark"] body:has(.obj-pool) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('pool.jpg') center/cover fixed no-repeat; }
+
+body:has(.obj-rowing) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('greb.jpg') center/cover fixed no-repeat; }
+[data-theme="dark"] body:has(.obj-rowing) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('greb.jpg') center/cover fixed no-repeat; }
+
+body:has(.obj-ski-track) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('ski-track.jpg') center/cover fixed no-repeat; }
+[data-theme="dark"] body:has(.obj-ski-track) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('ski-track.jpg') center/cover fixed no-repeat; }
+
+body:has(.obj-sdyushor) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('sdyushor..jpg') center/cover fixed no-repeat; }
+[data-theme="dark"] body:has(.obj-sdyushor) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('sdyushor..jpg') center/cover fixed no-repeat; }
 
 /* ============================================================
    АДАПТИВ
