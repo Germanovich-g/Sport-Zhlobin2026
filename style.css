@@ -219,6 +219,38 @@ body:has(.sport-hammer) { background: linear-gradient(rgba(245, 248, 255, 0.6), 
 [data-theme="dark"] body:has(.sport-hammer) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('img/bg-hammer.jpg') center/cover fixed no-repeat; }
 
 /* ============================================================
+   ИНДИВИДУАЛЬНЫЕ ФОНЫ ДЛЯ КОМАНД
+   ============================================================ */
+body:has(.team-metallurg) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('metalyrefon.jpg') center/cover fixed no-repeat; }
+[data-theme="dark"] body:has(.team-metallurg) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('metalyrefon.jpg') center/cover fixed no-repeat; }
+
+body:has(.team-iskra) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('iskrafon.jpg') center/cover fixed no-repeat; }
+[data-theme="dark"] body:has(.team-iskra) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('iskrafon.jpg') center/cover fixed no-repeat; }
+
+/* ============================================================
+   ИНДИВИДУАЛЬНЫЕ ФОНЫ ДЛЯ СОБЫТИЙ
+   ============================================================ */
+body:has(.event-cis) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('igrufon.jpg') center/cover fixed no-repeat; }
+[data-theme="dark"] body:has(.event-cis) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('igrufon.jpg') center/cover fixed no-repeat; }
+
+body:has(.event-narmania) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('shotafon.jpg') center/cover fixed no-repeat; }
+[data-theme="dark"] body:has(.event-narmania) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('shotafon.jpg') center/cover fixed no-repeat; }
+
+body:has(.event-spartakiada) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('spartakiadafon.jpg') center/cover fixed no-repeat; }
+[data-theme="dark"] body:has(.event-spartakiada) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('spartakiadafon.jpg') center/cover fixed no-repeat; }
+
+/* ============================================================
+   ИНДИВИДУАЛЬНЫЕ ФОНЫ ДЛЯ ОБЪЕКТОВ
+   ============================================================ */
+body:has(.obj-stadium) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('stadionfon.jpg') center/cover fixed no-repeat; }
+[data-theme="dark"] body:has(.obj-stadium) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('stadionfon.jpg') center/cover fixed no-repeat; }
+
+body:has(.obj-led) { background: linear-gradient(rgba(245, 248, 255, 0.6), rgba(245, 248, 255, 0.6)), url('led.jpg') center/cover fixed no-repeat; }
+[data-theme="dark"] body:has(.obj-led) { background: linear-gradient(rgba(16, 26, 46, 0.8), rgba(16, 26, 46, 0.8)), url('led.jpg') center/cover fixed no-repeat; }
+
+/* ... и так далее для остальных объектов (dvor, pool, rowing, ski-track, sdyushor) ... */
+
+/* ============================================================
    АДАПТИВ
    ============================================================ */
 @media (max-width: 768px) {
