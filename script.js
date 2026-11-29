@@ -3248,3 +3248,22 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(style);
   }
 });
+// ============================================================
+// БУРГЕР-МЕНЮ (ИСПРАВЛЕНИЕ БЕЗ УДАЛЕНИЯ СТАРОГО КОДА)
+// ============================================================
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('#navToggle');
+  if (btn) {
+    e.preventDefault();
+    e.stopPropagation(); // Останавливаем другие обработчики
+    const nav = document.getElementById('mainNav');
+    if (nav) {
+      // Если меню открыто — закрываем, если закрыто — открываем
+      if (nav.style.display === 'flex') {
+        nav.style.display = 'none';
+      } else {
+        nav.style.display = 'flex';
+      }
+    }
+  }
+});
