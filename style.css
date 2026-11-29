@@ -1015,6 +1015,29 @@ body::before {
   pointer-events: none;
 }
 /* ============================================================
+   ВОЗВРАЩАЕМ МЕНЮ НА КОМПЬЮТЕРЕ
+   ============================================================ */
+@media (min-width: 769px) {
+  .nav {
+    display: flex !important;
+    position: static !important;
+    flex-direction: row !important;
+    background: transparent !important;
+    padding: 0 !important;
+    gap: 20px !important;
+    width: auto !important;
+    border: none !important;
+  }
+  
+  .nav a {
+    color: #fff !important;
+    border-bottom: none !important;
+    padding: 0 !important;
+    font-size: 0.82rem !important;
+    text-align: left !important;
+  }
+}
+/* ============================================================
    БУРГЕР-МЕНЮ (ФИНАЛЬНОЕ ИСПРАВЛЕНИЕ)
    ============================================================ */
 @media (max-width: 768px) {
