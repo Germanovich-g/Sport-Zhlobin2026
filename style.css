@@ -1014,3 +1014,49 @@ body::before {
   filter: blur(3px); /* Легкое размытие */
   pointer-events: none;
 }
+/* ============================================================
+   БУРГЕР-МЕНЮ (ФИНАЛЬНОЕ ИСПРАВЛЕНИЕ)
+   ============================================================ */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    font-size: 1.4rem;
+    z-index: 10001;
+    position: relative;
+    background: var(--primary);
+    border-radius: 50%;
+  }
+
+  .nav {
+    display: none; /* Скрыто по умолчанию */
+    flex-direction: column !important;
+    position: fixed !important;
+    top: 75px !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: rgba(20, 33, 61, 0.98) !important;
+    padding: 20px !important;
+    gap: 10px !important;
+    z-index: 10000 !important;
+    border-bottom: 3px solid var(--primary);
+    border-radius: 0 0 14px 14px;
+  }
+
+  .nav a {
+    font-size: 1rem;
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+  }
+
+  .header {
+    position: relative;
+    z-index: 9999;
+  }
+}
