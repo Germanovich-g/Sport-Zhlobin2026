@@ -25,6 +25,15 @@ document.querySelectorAll('[data-page-link]').forEach(link => {
     const burger = document.getElementById('navToggle');
     if (nav) nav.classList.remove('is-open');
     if (burger) burger.classList.remove('is-active');
+      // Обработчик для бургер-меню (добавлен для мобильной версии)
+      const navToggleBtn = document.getElementById('navToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (navToggleBtn && mainNav) {
+        navToggleBtn.onclick = function(e) {
+          e.preventDefault();
+          mainNav.classList.toggle('is-open');
+          navToggleBtn.classList.toggle('is-active');
+        };
       }
     // Если открыли страницу "Учителю" — запускаем отрисовку
     if (page === 'method') {
@@ -34,7 +43,9 @@ document.querySelectorAll('[data-page-link]').forEach(link => {
         }
       }, 50);
     }
-  
+  });
+});
+
 // ============================================================
 // ДАННЫЕ КАРТЫ
 // ============================================================
