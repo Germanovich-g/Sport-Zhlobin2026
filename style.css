@@ -1009,3 +1009,42 @@ body::before {
   filter: blur(3px); /* Легкое размытие */
   pointer-events: none;
 }
+/* ============================================================
+   ЦВЕТНЫЕ ФОНЫ ДЛЯ РАЗДЕЛОВ
+   ============================================================ */
+
+/* Главная страница (карта, объекты, легенды) - нежно-голубой */
+#page-home {
+  background-color: #f0f7ff;
+  transition: background-color 0.5s ease;
+}
+
+/* Раздел "Учащимся" - нежно-зеленый (свежий) */
+#page-students {
+  background-color: #f0fdf4;
+  transition: background-color 0.5s ease;
+}
+
+/* Раздел "Учителю" - нежно-персиковый (теплый) */
+#page-method {
+  background-color: #fff7ed;
+  transition: background-color 0.5s ease;
+}
+
+/* Раздел "Тесты" - нежно-фиолетовый (интеллектуальный) */
+#page-quiz {
+  background-color: #faf5ff;
+  transition: background-color 0.5s ease;
+}
+
+/* Раздел "Игры" - нежно-розовый (игривый) */
+#page-games {
+  background-color: #fdf2f8;
+  transition: background-color 0.5s ease;
+}
+
+/* Страница Квеста (внутри игр) - мятный */
+#page-quest {
+  background-color: #ecfdf5;
+  transition: background-color 0.5s ease;
+}
