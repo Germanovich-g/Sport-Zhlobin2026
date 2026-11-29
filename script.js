@@ -11,7 +11,15 @@ document.querySelectorAll('[data-page-link]').forEach(link => {
     });
     const target = document.getElementById(`page-${page}`);
     if (target) target.style.display = 'block';
-
+    // Устанавливаем цвет фона для каждой страницы
+    if (target) {
+      if (page === 'home') target.style.backgroundColor = '#f0f7ff';
+      if (page === 'students') target.style.backgroundColor = '#f0fdf4';
+      if (page === 'method') target.style.backgroundColor = '#fff7ed';
+      if (page === 'quiz') target.style.backgroundColor = '#faf5ff';
+      if (page === 'games') target.style.backgroundColor = '#fdf2f8';
+      if (page === 'quest') target.style.backgroundColor = '#ecfdf5';
+    }
     // Закрываем мобильное меню после перехода
     const nav = document.querySelector('.nav');
     const burger = document.getElementById('navToggle');
