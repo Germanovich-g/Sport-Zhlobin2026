@@ -1083,3 +1083,42 @@ body::before {
     z-index: 9999;
   }
 }
+/* ============================================================
+   ЛЕГЕНДА КАРТЫ
+   ============================================================ */
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 25px;
+  justify-content: center;
+  margin-top: 20px;
+  padding: 15px 20px;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.map-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.map-legend__item .pin-marker {
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-legend__item .pin-marker span {
+  transform: rotate(45deg);
+}
