@@ -3382,7 +3382,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const hoverDiv = document.createElement('div');
       hoverDiv.className = 'secret-hover';
       hoverDiv.innerHTML = `<span>🤫 Узнать факт</span>`;
-      card.appendChild(hoverDiv);
+      const img = card.querySelector('.card__img');
+      if (img) img.after(hoverDiv);
 
       hoverDiv.addEventListener('click', (e) => {
         e.preventDefault();
