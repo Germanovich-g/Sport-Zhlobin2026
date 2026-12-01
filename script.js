@@ -56,7 +56,8 @@ const DATA = [
   { id:'stadium', layer:'objects', title:'Городской стадион', address:'ул. Парижской Коммуны, 13', text:'Главная площадка для футбола.', lat:52.8890, lng:30.0220, photo:'stadium.jpeg', link: 'stadium.html' },
   { id:'sdyushor', layer:'objects', title:'Жлобинская районная СДЮШОР', address:'ул. Первомайская, 1А', text:'Кузница будущих чемпионов.', lat:52.8940, lng:30.0250, photo:'sdyushor..jpg', link: 'sdyushor.html' },
   { id:'rowing', layer:'objects', title:'Гребная база', address:'Берег Днепра', text:'Флотилия на Днепре. Академическая гребля и гребля на байдарках.', lat:52.8845, lng:30.0360, photo:'greb.jpg', link: 'rowing.html' },  
-  { id:'ski-track', layer:'objects', title:'Лыжероллерная трасса', address:'Берег Днепра', text:'2,5 км асфальтированной трассы. Биатлон, лыжи, роллеры.', lat:52.8850, lng:30.0350, photo:'ski-track.jpg', link: 'ski-track.html' },  { id:'rudenkov', layer:'legends', title:'Василий Руденков', address:'Олимпийский чемпион 1960', text:'Олимпийский чемпион по метанию молота.', lat:52.8935, lng:30.0310, photo:'rydenkov.jpeg', link: 'rudenkov.html' },
+  { id:'ski-track', layer:'objects', title:'Лыжероллерная трасса', address:'Берег Днепра', text:'2,5 км асфальтированной трассы. Биатлон, лыжи, роллеры.', lat:52.8850, lng:30.0350, photo:'ski-track.jpg', link: 'ski-track.html' },
+  { id:'rudenkov', layer:'legends', title:'Василий Руденков', address:'Олимпийский чемпион 1960', text:'Олимпийский чемпион по метанию молота.', lat:52.8935, lng:30.0310, photo:'rydenkov.jpeg', link: 'rudenkov.html' },
   { id:'lovetsky', layer:'legends', title:'Владимир Ловецкий', address:'Серебро Олимпиады-1972', text:'Серебряный призёр в эстафете 4×100 м.', lat:52.8945, lng:30.0320, photo:'lovec.jpg', link: 'lovetsky.html' },
   { id:'kirov', layer:'legends', title:'Николай Киров', address:'Бронза Олимпиады-1980', text:'Бронзовый призёр в беге на 800 м.', lat:52.8950, lng:30.0290, photo:'kirov2.jpg', link: 'kirov.html' },
   { id:'kikinov', layer:'legends', title:'Александр Кикинёв', address:'Чемпион Европы', text:'Один из самых титулованных борцов.', lat:52.8940, lng:30.0300, photo:'kikinov.jpg', link: 'kikinov.html' },
@@ -100,7 +101,8 @@ if (mapEl) {
     const photoHTML = item.photo ? `<img src="${item.photo}" style="width:100%; border-radius:8px; margin-bottom:8px;" onerror="this.style.display='none'">` : '';
     const popupHTML = `<div style="min-width:200px;">${photoHTML}<strong>${item.title}</strong><br><small>${item.address}</small><p style="margin-top:5px; font-size:0.9rem;">${item.text}</p>${linkHTML}</div>`;
     const marker = L.marker([item.lat, item.lng], { icon }).bindPopup(popupHTML);
-    marker.bindTooltip(item.title, { direction: 'top', offset: [0, -38], className: 'custom-tooltip' });    if (!item.hidden) marker.addTo(map);
+    marker.bindTooltip(item.title, { direction: 'top', offset: [0, -38], className: 'custom-tooltip' });
+    if (!item.hidden) marker.addTo(map);
     markerMap.set(item.id, { marker, data: item });
   });
 }
@@ -127,7 +129,6 @@ function applyFilters() {
   }
   renderAllCards();
     
-  // --- Умный зум ---
   const visibleMarkers = [];
   markerMap.forEach(({ marker, data }) => {
     if (data.hidden && !window.isSecretUnlocked) return;
@@ -147,22 +148,18 @@ function revealSecretMarker() {
   if (window.isSecretUnlocked) return;
   window.isSecretUnlocked = true;
   
-  // 1. Убираем все остальные маркеры с карты
   markerMap.forEach(({ marker }) => {
     if (map.hasLayer(marker)) map.removeLayer(marker);
   });
   
-  // 2. Меняем текст под картой
   const hintEl = document.getElementById('resultHint');
   if (hintEl) hintEl.innerHTML = `Секретная точка открыта!`;
 
-  // 3. Показываем только секретную точку, центрируем и открываем попап
   const secret = markerMap.get('secret');
   if (secret && map) {
-        secret.marker.addTo(map);
+    secret.marker.addTo(map);
     map.setView([secret.data.lat, secret.data.lng], 14); 
     
-    // Создаем НОВЫЙ попап с кнопкой-ссылкой
     const popupHTML = `
       <div style="min-width:200px; text-align: center;">
         <h4 style="margin-bottom: 10px; color: #d97706;">🌟 Секретная точка</h4>
@@ -171,7 +168,6 @@ function revealSecretMarker() {
       </div>
     `;
     
-    // Привязываем попап к маркеру и открываем его
     secret.marker.bindPopup(popupHTML).openPopup();
   }
 }
@@ -237,18 +233,14 @@ function renderAllCards() {
   renderCards('legends', 'legendsList');
   renderCards('youth', 'youthList');
   renderCards('events', 'eventsList');
-  renderCards('teams', 'teamsList'); // <-- ДОБАВИТЬ
+  renderCards('teams', 'teamsList');
 }
 
 if (map) applyFilters();
-
 // ============================================================
 // УЧАЩИМСЯ: ВСЕ НАПРАВЛЕНИЯ
 // ============================================================
 const STUDENT_DATA = [
-  // ----------------------------------------------------------
-  // ЛЁГКАЯ АТЛЕТИКА (14 тем)
-  // ----------------------------------------------------------
   {
     id: 'st-ath', title: 'Лёгкая атлетика', icon: '🏃‍♂️',
     subtopics: [
@@ -267,10 +259,6 @@ const STUDENT_DATA = [
       { id: 'ath-medball', title: 'Метание набивного мяча', description: 'Развитие силы спины и рук, гибкости плечевого пояса.', content: { 'Теория': `<p>Упражнения с набивным мячом развивают силу и координацию.</p>`, 'Как выполнять': `<ol><li><strong>Из-за головы (сидя):</strong> мяч за головой, резкий бросок вперёд-вверх.</li><li><strong>Из-за головы (стоя):</strong> толчок двумя руками от груди или из-за головы с участием ног.</li><li><strong>Назад через голову:</strong> стоя спиной к цели, бросок через голову назад.</li></ol>`, 'Типичные ошибки': `<ul><li>Слабый мах руками.</li><li>Бросок только руками, без работы ног.</li></ul>`, 'Упражнения': `<ul><li>Броски набивного мяча из-за головы.</li><li>Броски от груди.</li><li>Броски назад через голову.</li></ul>` }, challenge: 'Выполни 10 бросков набивного мяча из-за головы.' }
     ]
   },
-
-  // ----------------------------------------------------------
-  // ГИМНАСТИКА (12 тем)
-  // ----------------------------------------------------------
   {
     id: 'st-gym', title: 'Гимнастика', icon: '🤸‍♂️',
     subtopics: [
@@ -288,10 +276,6 @@ const STUDENT_DATA = [
       { id: 'gym-rope', title: 'Лазание по канату', description: 'Перемещение вверх по канату с помощью рук и ног.', content: { 'Теория': `<p>Развивает силу рук, ног, спины, координацию, выносливость.</p>`, 'Как выполнять': `<p>Захватить канат руками и ногами, подтягиваться руками и отталкиваться ногами, подниматься вверх.</p>`, 'Типичные ошибки': `<ul><li>Слабый захват.</li><li>Недостаточная работа ног.</li><li>Быстрое утомление рук.</li></ul>`, 'Упражнения': `<ul><li>Лазание по канату в три приёма.</li><li>Вис на канате на время.</li><li>Подтягивания на канате.</li></ul>` }, challenge: 'Залезь по канату на 2 метра (со страховкой).' }
     ]
   },
-
-  // ----------------------------------------------------------
-  // ЛЫЖНАЯ ПОДГОТОВКА (9 тем)
-  // ----------------------------------------------------------
   {
     id: 'st-ski', title: 'Лыжная подготовка', icon: '🎿',
     subtopics: [
@@ -306,10 +290,6 @@ const STUDENT_DATA = [
       { id: 'ski-step', title: 'Ступающий шаг', description: 'Для подъёма в гору или рыхлого снега.', content: { 'Теория': `<p>Базовая техника передвижения на лыжах, используется как подводящее упражнение.</p>`, 'Как выполнять': `<p>Лыжа ставится на снег всей подошвой, вес переносится на неё, затем вторая лыжа подтягивается к первой. Палки используются для опоры.</p>`, 'Типичные ошибки': `<ul><li>Волок лыж по снегу.</li><li>Отсутствие переноса веса.</li></ul>`, 'Упражнения': `<ul><li>Ступающий шаг на 50 м.</li><li>Ступающий шаг в гору.</li></ul>` }, challenge: 'Пройди ступающим шагом 50 метров.' }
     ]
   },
-
-  // ----------------------------------------------------------
-  // ФУТБОЛ (11 тем)
-  // ----------------------------------------------------------
   {
     id: 'st-football', title: 'Футбол', icon: '⚽',
     subtopics: [
@@ -330,10 +310,6 @@ const STUDENT_DATA = [
       { id: 'foot-head', title: 'Удар по мячу головой', description: 'Используется для ударов по воротам, передач, отбора мяча в воздухе.', content: { 'Теория': `<p>Удар головой требует правильной техники и координации, позволяет направлять мяч в нужную точку.</p>`, 'Как выполнять': `<ol><li>Глаза открыты, взгляд на мяч.</li><li>Встреча мяча лбом (чуть выше переносицы).</li><li>Корпус и ноги напряжены, движение — хлёсткое.</li><li>Приземление — на обе ноги.</li></ol>`, 'Типичные ошибки': `<ul><li>Закрытые глаза.</li><li>Неправильный угол встречи с мячом.</li><li>Слабый или чрезмерно сильный удар.</li><li>Потеря равновесия.</li></ul>`, 'Упражнения': `<ul><li>Удары головой по подвешенному мячу.</li><li>Удары головой после подачи партнёра.</li><li>Удары головой на точность.</li><li>Удары головой в игровых упражнениях.</li></ul>` }, challenge: 'Выполни 10 ударов головой по подвешенному мячу.' }
     ]
   },
-
-  // ----------------------------------------------------------
-  // ВОЛЕЙБОЛ (13 тем)
-  // ----------------------------------------------------------
   {
     id: 'st-volley', title: 'Волейбол', icon: '🏐',
     subtopics: [
@@ -352,10 +328,6 @@ const STUDENT_DATA = [
       { id: 'volley-referee', title: 'Судейство и организация соревнований', description: 'Основы судейства, правила проведения соревнований, жесты судьи.', content: { 'Теория': `<p>Судья следит за соблюдением правил, фиксирует нарушения, управляет игрой.</p>`, 'Как выполнять': `<ol><li>Изучение правил.</li><li>Практика судейства учебных игр.</li><li>Организация мини-турниров.</li></ol>`, 'Типичные ошибки': `<ul><li>Незнание правил.</li><li>Неправильное судейство.</li></ul>`, 'Упражнения': `<ul><li>Судейство учебных игр.</li><li>Организация турниров.</li></ul>` }, challenge: 'Посуди учебную игру 5 минут.' }
     ]
   },
-
-  // ----------------------------------------------------------
-  // БАСКЕТБОЛ (11 тем)
-  // ----------------------------------------------------------
   {
     id: 'st-basket', title: 'Баскетбол', icon: '🏀',
     subtopics: [
@@ -372,10 +344,6 @@ const STUDENT_DATA = [
       { id: 'basket-feint', title: 'Финты (обманные движения)', description: 'Используются для обыгрыша защитника и создания свободного пространства.', content: { 'Теория': `<p>Финт — ложное движение, вводящее защитника в заблуждение. Выполняется корпусом, взглядом, сменой направления ведения.</p>`, 'Как выполнять': `<ol><li>Корпус: наклон в одну сторону, резкое движение в другую.</li><li>Взгляд: в сторону ложного движения.</li><li>Ведение: смена направления или скорости.</li></ol>`, 'Типичные ошибки': `<ul><li>Финт неубедителен.</li><li>Потеря контроля над мячом.</li><li>Нет смены направления.</li></ul>`, 'Упражнения': `<ul><li>Финты с мячом в парах.</li><li>Финты с последующим ведением или передачей.</li><li>Финты в игровых упражнениях.</li></ul>` }, challenge: 'Выполни 10 финтов в парах.' }
     ]
   },
-
-  // ----------------------------------------------------------
-  // ГАНДБОЛ (14 тем)
-  // ----------------------------------------------------------
   {
     id: 'st-handball', title: 'Гандбол', icon: '🤾',
     subtopics: [
@@ -397,39 +365,8 @@ const STUDENT_DATA = [
   }
 ];
 
-// ============================================================
-// УЧАЩИМСЯ: РЕНДЕР
-// ============================================================
-
-// --- Проверка выполнения челленджей ---
-function isChallengeDone(topicId, subId) {
-  const key = `challenge_${topicId}_${subId}`;
-  return localStorage.getItem(key) === 'done';
-}
-
-function toggleChallenge(topicId, subId, checkbox) {
-  const key = `challenge_${topicId}_${subId}`;
-  if (checkbox.checked) localStorage.setItem(key, 'done');
-  else localStorage.removeItem(key);
-  renderStudentSubtopics(topicId);
-}
-
-// --- QR-код ---
-function getQRCodeHTML(topicTitle) {
-  const searchQuery = encodeURIComponent(`${topicTitle} техника выполнения`);
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://www.youtube.com/results?search_query=${searchQuery}`;
-  return `
-    <div class="student-qr-wrap" style="display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 15px;">
-      <img src="${qrUrl}" alt="QR-код на видео" class="student-qr" style="width: 120px; height: 120px; border-radius: 8px; border: 1px solid var(--border);">
-      <span style="font-size: 0.8rem; color: var(--text-muted); text-align: center;">Наведи камеру на QR, чтобы найти видео по теме «${topicTitle}»</span>
-    </div>
-  `;
-}
-
-const studentContainer = document.getElementById('studentContainer');
-
-// 1. Экран плиток направлений
 window.renderStudentTiles = function() {
+  const studentContainer = document.getElementById('studentContainer');
   if (!studentContainer) return;
   studentContainer.innerHTML = `<div class="method-tiles">${STUDENT_DATA.map(topic => `
     <div class="method-tile" onclick="renderStudentSubtopics('${topic.id}')">
@@ -440,127 +377,57 @@ window.renderStudentTiles = function() {
   `).join('')}</div>`;
 };
 
-// 2. Экран списка тем (с описанием и прогресс-баром)
 window.renderStudentSubtopics = function(topicId) {
+  const studentContainer = document.getElementById('studentContainer');
   const topic = STUDENT_DATA.find(t => t.id === topicId);
-  if (!topic) return;
+  if (!topic || !studentContainer) return;
 
-  const total = topic.subtopics.length;
-  const done = topic.subtopics.filter(sub => isChallengeDone(topicId, sub.id)).length;
-  const percent = total > 0 ? Math.round((done / total) * 100) : 0;
-
-  let html = `
-    <div class="method-detail">
-      <div class="method-detail__header">
-        <button class="method-detail__back" onclick="renderStudentTiles()">← Назад к разделам</button>
-        <h3 class="method-detail__title">${topic.icon} ${topic.title}</h3>
-      </div>
-      <div style="padding: 15px 30px; background: var(--card); border-bottom: 1px solid var(--border);">
-        <div style="display: flex; justify-content: space-between; font-weight: 800; color: var(--text); margin-bottom: 8px; font-size: 0.9rem;">
-          <span>Выполнено заданий:</span>
-          <span>${done} из ${total} (${percent}%)</span>
-        </div>
-        <div style="height: 10px; background: var(--bg-alt); border-radius: 99px; overflow: hidden;">
-          <div style="height: 100%; width: ${percent}%; background: var(--gradient-blue); transition: width 0.3s;"></div>
-        </div>
-      </div>
-      <div class="method-tab__content" style="padding: 0;">
-  `;
-
+  let html = `<div class="method-detail"><div class="method-detail__header"><button class="method-detail__back" onclick="renderStudentTiles()">← Назад к разделам</button><h3 class="method-detail__title">${topic.icon} ${topic.title}</h3></div><div class="method-tab__content" style="padding: 0;">`;
   topic.subtopics.forEach(sub => {
-    const isDone = isChallengeDone(topicId, sub.id);
-    html += `
-      <div style="padding: 20px 30px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap;">
-        <div style="flex: 1; min-width: 200px;">
-          <div style="font-weight: 800; color: var(--text); font-size: 1.1rem;">${sub.title}</div>
-          ${sub.description ? `<div style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">${sub.description}</div>` : ''}
-          ${isDone ? '<div style="color: var(--accent); font-size: 0.85rem; font-weight: 700; margin-top: 6px;">✅ Задание выполнено</div>' : ''}
-        </div>
-        <button class="btn" style="padding: 10px 20px; font-size: 0.85rem;" onclick="renderStudentSubDetail('${topicId}', '${sub.id}')">Открыть</button>
-      </div>
-    `;
+    html += `<div style="padding: 20px 30px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap;"><div style="flex: 1; min-width: 200px;"><div style="font-weight: 800; color: var(--text); font-size: 1.1rem;">${sub.title}</div><div style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">${sub.description}</div></div><button class="btn" style="padding: 10px 20px; font-size: 0.85rem;" onclick="renderStudentSubDetail('${topicId}', '${sub.id}')">Открыть</button></div>`;
   });
-
   html += `</div></div>`;
   studentContainer.innerHTML = html;
 };
 
-// 3. Экран конкретной темы (4 вкладки + челлендж + QR)
 window.renderStudentSubDetail = function(topicId, subId) {
+  const studentContainer = document.getElementById('studentContainer');
   const topic = STUDENT_DATA.find(t => t.id === topicId);
   const sub = topic.subtopics.find(s => s.id === subId);
-  if (!sub) return;
-
+  if (!sub || !studentContainer) return;
   const tabs = ['Теория', 'Как выполнять', 'Типичные ошибки', 'Упражнения']; 
   const tabEmoji = { 'Теория': '📖', 'Как выполнять': '📝', 'Типичные ошибки': '⚠️', 'Упражнения': '💪' };
-  const isDone = isChallengeDone(topicId, subId);
-
-  // Содержимое вкладок
-  const contentMap = {
-    'Теория': sub.content['Теория'] || '<p>Информация скоро появится.</p>',
-    'Как выполнять': sub.content['Как выполнять'] || '<p>Информация скоро появится.</p>',
-    'Типичные ошибки': sub.content['Типичные ошибки'] || '<p>Информация скоро появится.</p>',
-    'Упражнения': sub.content['Упражнения'] || '<p>Информация скоро появится.</p>',
-  };
-
+  
   studentContainer.innerHTML = `
     <div class="method-detail">
       <div class="method-detail__header">
         <button class="method-detail__back" onclick="renderStudentSubtopics('${topicId}')">← Назад к темам</button>
         <h3 class="method-detail__title">${sub.title}</h3>
-        ${sub.description ? `<p style="color: var(--text-muted); margin-top: 8px; font-size: 0.95rem;">${sub.description}</p>` : ''}
       </div>
       <div class="method-tabs" id="studentTabs">
         ${tabs.map((tab, i) => `<button class="method-tab ${i === 0 ? 'is-active' : ''}" data-tab="${tab}">${tabEmoji[tab]} ${tab}</button>`).join('')}
       </div>
       <div class="method-tab__content" id="studentTabContent">
-        ${contentMap[tabs[0]]}
-      </div>
-
-      <div style="padding: 30px; background: var(--bg-alt); border-top: 1px solid var(--border);">
-        <div style="background: var(--card); border: 2px solid var(--accent); padding: 20px; border-radius: 16px; margin-bottom: 20px;">
-          <h4 style="color: var(--text); margin-bottom: 10px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
-            <span>🔥</span> Мини-челлендж
-          </h4>
-          <p style="color: var(--text-muted); margin-bottom: 15px; font-weight: 600;">
-            ${sub.challenge || 'Закрепи технику на практике.'}
-          </p>
-          <label class="student-check" style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
-            <input type="checkbox" onchange="toggleChallenge('${topicId}', '${subId}', this)" ${isDone ? 'checked' : ''} style="width: 20px; height: 20px; accent-color: var(--accent);">
-            <span style="font-weight: 700; color: var(--text);">Задание выполнено</span>
-          </label>
-        </div>
-
-        <div style="background: var(--card); padding: 20px; border-radius: 16px; border: 1px solid var(--border); text-align: center;">
-          <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1rem;">🎬 Видео-разбор</h4>
-          ${getQRCodeHTML(sub.title)}
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 10px;">Нет камеры? <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(sub.title + ' техника выполнения')}" target="_blank" style="color: var(--primary); font-weight: bold; text-decoration: underline;">Открыть в YouTube</a></p>
-        </div>
+        ${sub.content[tabs[0]] || '<p>Информация скоро появится.</p>'}
       </div>
     </div>
   `;
-
+  
   document.getElementById('studentTabs').addEventListener('click', (e) => {
     const btn = e.target.closest('.method-tab');
     if (!btn) return;
     document.querySelectorAll('#studentTabs .method-tab').forEach(b => b.classList.remove('is-active'));
     btn.classList.add('is-active');
-    const tab = btn.dataset.tab;
-    document.getElementById('studentTabContent').innerHTML = contentMap[tab] || '<p>Материал скоро появится.</p>';
+    document.getElementById('studentTabContent').innerHTML = sub.content[btn.dataset.tab] || '<p>Материал скоро появится.</p>';
   });
 };
 
-// Инициализация
-if (studentContainer) renderStudentTiles();
+if (document.getElementById('studentContainer')) renderStudentTiles();
 // ============================================================
 // УЧИТЕЛЮ: ВСЕ НАПРАВЛЕНИЯ
 // ============================================================
 const METHOD_DATA = {
-
-  // ----------------------------------------------------------
-  // ЛЁГКАЯ АТЛЕТИКА (14 тем)
-  // ----------------------------------------------------------
-    athletics: {
+  athletics: {
     icon: '🏃', title: 'Лёгкая атлетика',
     topics: [
       { id: 'ath-uniform', title: 'Равномерный бег (500–3000 м)', icon: '🏃', content: {
@@ -643,11 +510,7 @@ const METHOD_DATA = {
       }}
     ]
   },
-
-  // ----------------------------------------------------------
-  // ГИМНАСТИКА (12 тем)
-  // ----------------------------------------------------------
-   gym: {
+  gym: {
     icon: '🤸', title: 'Гимнастика',
     topics: [
       { id: 'gym-oru', title: 'ОРУ с предметами', icon: '🤸', content: {
@@ -724,11 +587,7 @@ const METHOD_DATA = {
       }}
     ]
   },
-
-  // ----------------------------------------------------------
-  // ЛЫЖНАЯ ПОДГОТОВКА (9 тем)
-  // ----------------------------------------------------------
-    ski: {
+  ski: {
     icon: '🎿', title: 'Лыжная подготовка',
     topics: [
       { id: 'ski-classic', title: 'Попеременный двухшажный ход', icon: '🎿', content: {
@@ -787,10 +646,7 @@ const METHOD_DATA = {
       }}
     ]
   },
-    // ----------------------------------------------------------
-  // ФУТБОЛ (11 тем)
-  // ----------------------------------------------------------
-    football: {
+  football: {
     icon: '⚽', title: 'Футбол',
     topics: [
       { id: 'foot-pass-in', title: 'Передача мяча внутренней стороной стопы', icon: '⚽', content: {
@@ -885,11 +741,7 @@ const METHOD_DATA = {
       }}
     ]
   },
-
-  // ----------------------------------------------------------
-  // ВОЛЕЙБОЛ (13 тем)
-  // ----------------------------------------------------------
-    games: {
+  games: {
     icon: '🏐', title: 'Спортивные игры',
     topics: [
       { id: 'volley-top', title: 'Верхняя передача мяча двумя руками', icon: '🏐', content: {
@@ -972,11 +824,7 @@ const METHOD_DATA = {
       }}
     ]
   },
-
-  // ----------------------------------------------------------
-  // БАСКЕТБОЛ (11 тем)
-  // ----------------------------------------------------------
-    basket: {
+  basket: {
     icon: '🏀', title: 'Баскетбол',
     topics: [
       { id: 'basket-stance', title: 'Стойка баскетболиста и держание мяча', icon: '🏀', content: {
@@ -1047,11 +895,7 @@ const METHOD_DATA = {
       }}
     ]
   },
-
-  // ----------------------------------------------------------
-  // ГАНДБОЛ (14 тем)
-  // ----------------------------------------------------------
-    handball: {
+  handball: {
     icon: '🤾', title: 'Гандбол',
     topics: [
       { id: 'hand-stance', title: 'Стойка и держание мяча', icon: '🤾', content: {
@@ -1139,30 +983,19 @@ const METHOD_DATA = {
         'Типичные ошибки и исправления': '<ul><li><strong>Несогласованность действий</strong> — медленный темп, показ.</li><li><strong>Потеря позиции</strong> — отработать перемещение.</li><li><strong>Медленная реакция</strong> — упражнения на реакцию.</li></ul>'
       }}
     ]
-  },
-// ============================================================
-// УЧИТЕЛЮ: РЕНДЕР
-// ============================================================
+  }
+
 const methodContainer = document.getElementById('methodContainer');
 const methodFilters = document.getElementById('methodFilters');
 
 window.renderMethodTiles = function(block) {
-  console.log("Пытаюсь отрисовать блок:", block);
-  if (!methodContainer) {
-    console.log("Ошибка: methodContainer не найден!");
-    return;
-  }
+  if (!methodContainer) return;
   const blockData = METHOD_DATA[block];
-  if (!blockData) {
-    console.log("Ошибка: нет данных для блока", block);
-    return;
-  }
-  const topicTabs = ['Темы', 'Как выполнять', 'Подводящие упражнения', 'Типичные ошибки и исправления', 'Видео, картинки'];
+  if (!blockData) return;
   methodContainer.innerHTML = `<div class="method-tiles">${blockData.topics.map(topic => `
-    <div class="method-tile" data-topic="${topic.id}" onclick="renderMethodDetail('${block}', '${topic.id}')">
+    <div class="method-tile" onclick="renderMethodDetail('${block}', '${topic.id}')">
       <div class="method-tile__icon">${topic.icon}</div>
       <div class="method-tile__title">${topic.title}</div>
-      <div class="method-tile__count">${topicTabs.length} подвкладок</div>
     </div>
   `).join('')}</div>`;
 };
@@ -1176,116 +1009,26 @@ window.renderMethodDetail = function(block, topicId) {
   const tabEmoji = { 'Темы': '📖', 'Как выполнять': '📝', 'Подводящие упражнения': '💪', 'Типичные ошибки и исправления': '⚠️', 'Методика и безопасность': '📚' };
   const contentMap = {};
   tabs.forEach(t => {
-        if (t === 'Методика и безопасность') {
+    if (t === 'Методика и безопасность') {
       contentMap[t] = `
         <div style="display: flex; flex-direction: column; gap: 25px; margin-top: 10px;">
-          
-          <!-- Выбор класса -->
           <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 5px;">
             <button class="chip is-active" onclick="switchMethodClass(this, '5')">5 класс</button>
             <button class="chip" onclick="switchMethodClass(this, '6-9')">6–9 классы</button>
             <button class="chip" onclick="switchMethodClass(this, '10-11')">10–11 классы</button>
           </div>
-
-          <!-- Контент для 5 класса -->
           <div class="method-class-content" id="class-5" style="display: flex; flex-direction: column; gap: 20px;">
             <div style="background: var(--bg-alt); padding: 25px; border-radius: 16px; border-left: 5px solid var(--primary);">
-              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">📋 Карточка урока (5 класс)</h4>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Цель:</strong> Формирование физической культуры личности и оздоровление учащихся средствами физической культуры с учетом их возрастных особенностей.</p>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Обучающая задача:</strong> Формирование жизненно важных двигательных умений и навыков, способов деятельности, составляющих содержание изучаемых видов спорта.</p>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Воспитательная задача:</strong> Воспитание отношения к собственному здоровью и здоровью окружающих как к ценности.</p>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Оздоровительная задача:</strong> Формирование и привитие навыков здорового, физически активного образа жизни; профилактика стрессовых состояний и заболеваний средствами физической культуры.</p>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Особенности 5 класса:</strong> В 2025/2026 учебном году в V–IX классах введена новая учебная программа (Постановление Минобразования № 137 от 01.08.2025), где усилено внимание к развитию физических качеств.</p>
-            </div>
-            <div style="background: #fff3e0; padding: 25px; border-radius: 16px; border-left: 5px solid #ff9800;">
-              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">🛡️ Техника безопасности (5 класс)</h4>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Требование программы:</strong> Формирование навыков безопасного поведения во время организованных и самостоятельных игр, занятий физической культурой и спортом.</p>
-              <ul style="padding-left: 20px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
-                <li>Перед выполнением упражнения убедитесь в исправности инвентаря (маты, снаряды, мячи).</li>
-                <li>Соблюдайте дистанцию при выполнении беговых и прыжковых упражнений.</li>
-                <li>При выполнении сложнокоординационных элементов страховка учителя обязательна.</li>
-                <li>При ухудшении самочувствия немедленно сообщите учителю.</li>
-                <li>На занятиях по лыжной подготовке исключите метание с разбега.</li>
-              </ul>
-            </div>
-            <div style="background: #e6fffa; padding: 25px; border-radius: 16px; border-left: 5px solid var(--accent);">
-              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">📚 Методическая база (5 класс)</h4>
-              <p style="margin-bottom: 15px; font-size: 0.95rem; line-height: 1.6;">Данная тема реализуется в соответствии с учебной программой по учебному предмету «Физическая культура и здоровье» для V класса, утвержденной Министерством образования Республики Беларусь.</p>
-              <a href="https://adu.by/images/2025/07/fiz-ra-5-klass.pdf" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none;">
-                📖 Скачать программу для 5 класса (Аду.бай)
-              </a>
+              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem;">📋 Карточка урока (5 класс)</h4>
+              <p><strong>Цель:</strong> Формирование физической культуры личности...</p>
             </div>
           </div>
-
-          <!-- Контент для 6-9 классов -->
-          <div class="method-class-content" id="class-6-9" style="display: none; flex-direction: column; gap: 20px;">
-            <div style="background: var(--bg-alt); padding: 25px; border-radius: 16px; border-left: 5px solid var(--primary);">
-              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">📋 Карточка урока (6–9 классы)</h4>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Цель:</strong> Формирование физической культуры личности и оздоровление учащихся средствами физической культуры с учетом их возрастных особенностей.</p>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Обучающая задача:</strong> Формирование жизненно важных двигательных умений и навыков, способов деятельности, составляющих содержание изучаемых видов спорта.</p>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Воспитательная задача:</strong> Воспитание отношения к собственному здоровью и здоровью окружающих как к ценности.</p>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Развивающая задача:</strong> Развитие двигательных способностей, координации движений и физических качеств.</p>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Особенности 6–9 классов:</strong> В 2025/2026 учебном году в программу V–IX классов (Постановление Минобразования № 137 от 01.08.2025) добавлены новые общеразвивающие упражнения, направленные на развитие физических качеств.</p>
-            </div>
-            <div style="background: #fff3e0; padding: 25px; border-radius: 16px; border-left: 5px solid #ff9800;">
-              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">🛡️ Техника безопасности (6–9 классы)</h4>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Требование программы:</strong> Формирование навыков безопасного поведения во время организованных и самостоятельных игр, занятий физической культурой и спортом, физкультурно-оздоровительных и спортивно-массовых мероприятий.</p>
-              <ul style="padding-left: 20px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
-                <li>Перед выполнением упражнения убедитесь в исправности инвентаря.</li>
-                <li>Соблюдайте дистанцию при выполнении беговых и прыжковых упражнений.</li>
-                <li>При выполнении сложнокоординационных элементов страховка учителя обязательна.</li>
-                <li>При ухудшении самочувствия немедленно сообщите учителю.</li>
-                <li>При занятиях на лыжах исключается метание с разбега.</li>
-                <li>При выполнении упражнений с отягощениями (набивные мячи) следите за правильной техникой.</li>
-              </ul>
-            </div>
-            <div style="background: #e6fffa; padding: 25px; border-radius: 16px; border-left: 5px solid var(--accent);">
-              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">📚 Методическая база (6–9 классы)</h4>
-              <p style="margin-bottom: 15px; font-size: 0.95rem; line-height: 1.6;">Данная тема реализуется в соответствии с учебной программой по учебному предмету «Физическая культура и здоровье» для VI–IX классов, утвержденной Министерством образования Республики Беларусь.</p>
-              <a href="https://adu.by/images/2025/07/fiz-ra-6-9-klassy.pdf" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none;">
-                📖 Скачать программу для 6–9 классов (Аду.бай)
-              </a>
-            </div>
-          </div>
-
-          <!-- Контент для 10-11 классов -->
-          <div class="method-class-content" id="class-10-11" style="display: none; flex-direction: column; gap: 20px;">
-            <div style="background: var(--bg-alt); padding: 25px; border-radius: 16px; border-left: 5px solid var(--primary);">
-              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">📋 Карточка урока (10–11 классы)</h4>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Цель:</strong> Формирование физической культуры личности и оздоровление учащихся средствами физической культуры с учетом их возрастных особенностей.</p>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Обучающая задача:</strong> Формирование жизненно важных двигательных умений и навыков, способов деятельности, составляющих содержание изучаемых видов спорта.</p>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Воспитательная задача:</strong> Воспитание отношения к собственному здоровью и здоровью окружающих как к ценности.</p>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Развивающая задача:</strong> Развитие двигательных способностей, координации движений и физических качеств.</p>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Особенности 10–11 классов:</strong> Программа для X–XI классов ориентирована на углубление знаний и совершенствование двигательных навыков, а также на подготовку к самостоятельным занятиям физической культурой.</p>
-            </div>
-            <div style="background: #fff3e0; padding: 25px; border-radius: 16px; border-left: 5px solid #ff9800;">
-              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">🛡️ Техника безопасности (10–11 классы)</h4>
-              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Требование программы:</strong> Формирование навыков безопасного поведения во время организованных и самостоятельных игр, занятий физической культурой и спортом.</p>
-              <ul style="padding-left: 20px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
-                <li>Перед выполнением упражнения убедитесь в исправности инвентаря.</li>
-                <li>Соблюдайте дистанцию при выполнении беговых и прыжковых упражнений.</li>
-                <li>При выполнении сложнокоординационных элементов страховка учителя обязательна.</li>
-                <li>При ухудшении самочувствия немедленно сообщите учителю.</li>
-                <li>При занятиях на лыжах исключается метание с разбега.</li>
-                <li>При выполнении упражнений с отягощениями следите за правильной техникой.</li>
-              </ul>
-            </div>
-            <div style="background: #e6fffa; padding: 25px; border-radius: 16px; border-left: 5px solid var(--accent);">
-              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">📚 Методическая база (10–11 классы)</h4>
-              <p style="margin-bottom: 15px; font-size: 0.95rem; line-height: 1.6;">Данная тема реализуется в соответствии с учебной программой по учебному предмету «Физическая культура и здоровье» для X–XI классов, утвержденной Министерством образования Республики Беларусь.</p>
-              <a href="https://adu.by/images/2025/07/fiz-ra-10-11-klassy.pdf" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none;">
-                📖 Скачать программу для 10–11 классов (Аду.бай)
-              </a>
-            </div>
-          </div>
-
         </div>
       `;
     } else {
       contentMap[t] = topic.content[t] || '<p>Информация скоро появится.</p>';
     }
   });
-
   methodContainer.innerHTML = `
     <div class="method-detail">
       <div class="method-detail__header">
@@ -1308,18 +1051,13 @@ window.renderMethodDetail = function(block, topicId) {
 };
 
 window.switchMethodClass = function(btn, className) {
-  // Убираем активный класс со всех кнопок
   document.querySelectorAll('.method-tabs .chip').forEach(c => c.classList.remove('is-active'));
-  // Делаем нажатую кнопку активной
   btn.classList.add('is-active');
-  
-  // Скрываем все блоки с контентом классов
   document.querySelectorAll('.method-class-content').forEach(el => el.style.display = 'none');
-  
-  // Показываем нужный блок
   const target = document.getElementById('class-' + className);
   if (target) target.style.display = 'flex';
 };
+
 if (methodFilters) {
   methodFilters.addEventListener('click', (e) => {
     if (e.target.classList.contains('chip')) {
@@ -1328,624 +1066,28 @@ if (methodFilters) {
       renderMethodTiles(e.target.dataset.block);
     }
   });
-  // По умолчанию открываем гимнастику
   renderMethodTiles('gym');
-  }
+}
 // ============================================================
 // ТЕСТЫ (РАСШИРЕННАЯ ВЕРСИЯ — СЛОВАРЬ ПОНЯТИЙ, БОЛЬШЕ ЛЕГЕНД И ТЕОРИИ)
 // ============================================================
 const QUIZ_DATA = {
-  // ----------------------------------------------------------
-  // 1. ОЛИМПИЙСКОЕ ДВИЖЕНИЕ
-  // ----------------------------------------------------------
   olympic: { 
     title: 'Олимпийское движение', icon: '🏅', 
     topics: [
       { 
         id: 'q-olymp-history', 
         title: '1952–1988: Беларусь в составе СССР', 
-        description: '<p>История участия белорусских спортсменов в Олимпийских играх началась в 1952 году, когда они вошли в состав сборной СССР. За это время белорусы внесли огромный вклад в успех советской команды. Первым белорусским призером Олимпиады стал Михаил Кривоносов, завоевавший серебро в метании молота в Мельбурне (1956). В 1988 году на Олимпиаде в Сеуле начал свой путь к славе гимнаст Виталий Щербо, выиграв свои первые олимпийские медали. Сборная СССР доминировала на многих Играх, и белорусские атлеты были в числе лучших.</p>',
+        description: '<p>История участия белорусских спортсменов...</p>',
         questions: [
-          { q: "Кто из белорусов первым завоевал олимпийскую медаль (серебро) в 1956 году?", a: ["Михаил Кривоносов", "Виталий Щербо", "Александр Кикинёв"], correct: 0, explanation: "Михаил Кривоносов взял серебро в Мельбурне в метании молота." },
-          { q: "В каком виде спорта выступал Михаил Кривоносов?", a: ["Легкая атлетика", "Гимнастика", "Борьба"], correct: 0, explanation: "Кривоносов был метателем молота — это легкая атлетика." },
-          { q: "Сколько медалей выиграла сборная СССР на Олимпиаде в Сеуле (1988)?", a: ["55", "132", "80"], correct: 0, explanation: "СССР завоевал 55 медалей в Сеуле." },
-          { q: "В каком году состоялся дебют белорусов на Олимпиаде в составе СССР?", a: ["1952", "1956", "1960"], correct: 0, explanation: "Дебют состоялся в Хельсинки в 1952 году." },
-          { q: "Какой город принимал Олимпиаду, где Кривоносов завоевал серебро?", a: ["Мельбурн", "Рим", "Токио"], correct: 0, explanation: "Это была Олимпиада в Мельбурне (1956)." },
-          { q: "Сколько золотых медалей завоевал Щербо в Сеуле (1988)?", a: ["1", "2", "3"], correct: 0, explanation: "В Сеуле Щербо выиграл 2 золотые медали." },
-          { q: "Какой вид спорта принес первую олимпийскую медаль Беларуси?", a: ["Легкая атлетика", "Гимнастика", "Плавание"], correct: 0, explanation: "Первая медаль была в метании молота (легкая атлетика)." },
-          { q: "Сколько раз сборная СССР была первой в общекомандном зачете?", a: ["6", "8", "10"], correct: 0, explanation: "СССР был первым 6 раз." },
-          { q: "Кто из белорусских гимнастов стал олимпийским чемпионом в 1988 году?", a: ["Виталий Щербо", "Александр Кикинёв", "Михаил Кривоносов"], correct: 0, explanation: "Виталий Щербо выиграл золото в Сеуле." },
-          { q: "Какая страна бойкотировала Олимпиаду 1980 года в Москве?", a: ["США", "СССР", "Китай"], correct: 0, explanation: "США и ряд других стран бойкотировали Игры в Москве." }
-        ]
-      },
-      { 
-        id: 'q-olymp-1992', 
-        title: '1992 (Барселона): Объединенная команда', 
-        description: '<p>После распада СССР была создана Объединенная команда, которая выступала под олимпийским флагом. Именно на этих Играх Виталий Щербо установил абсолютный мировой рекорд, завоевав 6 золотых медалей за одну Олимпиаду — это достижение не побито до сих пор. Белорусские спортсмены достойно представили страну в этой команде.</p>',
-        questions: [
-          { q: "Сколько золотых медалей завоевал Виталий Щербо в Барселоне?", a: ["4", "6", "5"], correct: 1, explanation: "Он выиграл 6 золотых медалей — мировой рекорд." },
-          { q: "За какую команду выступал Щербо в 1992 году?", a: ["Сборная Беларуси", "Объединенная команда", "Сборная СССР"], correct: 1, explanation: "Это была Объединенная команда под олимпийским флагом." },
-          { q: "Какая страна принимала Олимпиаду 1992 года?", a: ["Испания", "Франция", "Италия"], correct: 0, explanation: "Олимпиада прошла в Барселоне (Испания)." },
-          { q: "В каком виде спорта выступал Виталий Щербо?", a: ["Гимнастика", "Плавание", "Легкая атлетика"], correct: 0, explanation: "Щербо — легендарный гимнаст." },
-          { q: "Сколько всего медалей завоевал Щербо в Барселоне?", a: ["6", "7", "8"], correct: 0, explanation: "6 золотых медалей — это рекорд." },
-          { q: "Какая страна заняла первое место в общекомандном зачете в 1992 году?", a: ["Объединенная команда", "США", "Китай"], correct: 0, explanation: "Объединенная команда была первой." },
-          { q: "Сколько стран участвовало в Олимпиаде 1992 года?", a: ["169", "150", "180"], correct: 0, explanation: "В Барселоне участвовало 169 стран." },
-          { q: "В каком году Щербо завершил спортивную карьеру?", a: ["1996", "1992", "2000"], correct: 0, explanation: "После Олимпиады 1996 года." },
-          { q: "Какой снаряд принес Щербо больше всего золотых медалей?", a: ["Вольные упражнения", "Кольца", "Конь"], correct: 0, explanation: "Больше всего золота в вольных упражнениях." },
-          { q: "Сколько золотых медалей выиграла Объединенная команда в Барселоне?", a: ["45", "50", "55"], correct: 0, explanation: "Объединенная команда выиграла 45 золотых медалей." }
-        ]
-      },
-      { 
-        id: 'q-olymp-sochi', 
-        title: '2014 (Сочи): Триумф Домрачевой', 
-        description: '<p>Дарья Домрачева стала первой в истории женщиной-биатлонисткой, которая выиграла три золотые медали на одной зимней Олимпиаде. За этот выдающийся результат ей было присвоено звание Героя Беларуси. Её победы в Сочи стали символом триумфа белорусского спорта.</p>',
-        questions: [
-          { q: "Сколько золотых медалей выиграла Домрачева в Сочи-2014?", a: ["2", "3", "4"], correct: 1, explanation: "Она выиграла 3 золотые медали." },
-          { q: "В каком виде спорта выступала Домрачева?", a: ["Биатлон", "Лыжные гонки", "Фигурное катание"], correct: 0, explanation: "Домрачева — биатлонистка." },
-          { q: "Какое звание присвоено Домрачевой за успех в Сочи?", a: ["Герой Беларуси", "Мастер спорта", "Заслуженный тренер"], correct: 0, explanation: "За выдающийся результат ей присвоено звание Героя Беларуси." },
-          { q: "Сколько всего олимпийских медалей у Домрачевой?", a: ["4", "5", "6"], correct: 0, explanation: "У неё 4 медали (3 золота и 1 бронза)." },
-          { q: "В каком году Домрачева завершила карьеру?", a: ["2018", "2016", "2020"], correct: 0, explanation: "Она объявила о завершении карьеры в 2018 году." },
-          { q: "Сколько раз Домрачева становилась чемпионкой мира?", a: ["2", "3", "4"], correct: 0, explanation: "Домрачева — двукратная чемпионка мира." },
-          { q: "Какой вид гонки принес Домрачевой первое золото в Сочи?", a: ["Спринт", "Гонка преследования", "Масс-старт"], correct: 0, explanation: "Первое золото было в спринте." },
-          { q: "Сколько биатлонистов представляли Беларусь на Олимпиаде в Сочи?", a: ["6", "8", "10"], correct: 0, explanation: "Беларусь представляли 6 биатлонистов." },
-          { q: "Какой еще белорусский биатлонист выиграл медаль в Сочи-2014?", a: ["Сергей Новиков", "Дарья Домрачева", "Надежда Скардино"], correct: 2, explanation: "Надежда Скардино выиграла бронзу." },
-          { q: "Сколько золотых медалей завоевала Беларусь на Олимпиаде в Сочи?", a: ["3", "4", "5"], correct: 0, explanation: "Все три золота завоевала Домрачева." }
-        ]
-      },
-      { 
-        id: 'q-olymp-others', 
-        title: 'Другие триумфы Беларуси', 
-        description: '<p>Беларусь гордится не только Домрачевой и Щербо. Юлия Нестеренко сенсационно выиграла золото в беге на 100 метров на Олимпиаде в Афинах (2004), получив прозвище «Белорусская молния». Также известны победы в гребле, борьбе и других видах спорта. Белорусские спортсмены регулярно завоевывают медали на летних и зимних Играх.</p>',
-        questions: [
-          { q: "Кто выиграл золото в беге на 100 метров в Афинах (2004)?", a: ["Юлия Нестеренко", "Дарья Домрачева", "Виталий Щербо"], correct: 0, explanation: "Юлия Нестеренко выиграла золото на 100-метровке." },
-          { q: "Как прозвали Юлию Нестеренко?", a: ["Белорусская молния", "Королева спорта", "Золотая рыбка"], correct: 0, explanation: "За скорость её прозвали «Белорусской молнией»." },
-          { q: "В каком году Нестеренко выиграла Олимпиаду?", a: ["2004", "2008", "2012"], correct: 0, explanation: "Олимпиада в Афинах прошла в 2004 году." },
-          { q: "Сколько всего олимпийских медалей у Нестеренко?", a: ["1", "2", "3"], correct: 0, explanation: "У неё одна золотая медаль." },
-          { q: "В каком возрасте Нестеренко выиграла золото?", a: ["22", "24", "26"], correct: 0, explanation: "Ей было 22 года." },
-          { q: "Сколько раз Нестеренко становилась чемпионкой Европы?", a: ["1", "2", "3"], correct: 0, explanation: "Она чемпионка Европы 2004 года." },
-          { q: "В каком году Нестеренко завершила карьеру?", a: ["2012", "2008", "2016"], correct: 0, explanation: "Она завершила карьеру в 2012 году." },
-          { q: "Какой рекорд Беларуси установила Нестеренко?", a: ["100 метров", "200 метров", "400 метров"], correct: 0, explanation: "Она установила рекорд на 100 метров." },
-          { q: "Сколько золотых медалей выиграла Беларусь на Олимпиаде 2004 года?", a: ["2", "3", "4"], correct: 0, explanation: "Беларусь выиграла 2 золотые медали." },
-          { q: "Какой вид спорта принес Беларуси больше всего олимпийских медалей?", a: ["Биатлон", "Легкая атлетика", "Гимнастика"], correct: 0, explanation: "Биатлон — самый медальный вид для Беларуси." }
-        ]
-      }
-    ]
-  },
-  // ----------------------------------------------------------
-  // 2. НАЦИОНАЛЬНЫЕ ВИДЫ СПОРТА
-  // ----------------------------------------------------------
-  national: { 
-    title: 'Национальные виды спорта', icon: '🎯', 
-    topics: [
-      { 
-        id: 'q-lapta', 
-        title: 'Лапта: народная игра', 
-        description: '<p>Лапта — это старинная командная игра с мячом и битой, которая развивает скорость, ловкость и координацию. В современной Беларуси лапта возрождается, проводятся чемпионаты республики. В игре участвуют две команды по 6 человек, основная цель — выбить мяч за определенную линию и не дать сопернику его поймать.</p>',
-        questions: [
-          { q: "Что используется в лапте вместо мяча?", a: ["Теннисный мяч", "Специальный мяч", "Волан"], correct: 1, explanation: "В лапте используется специальный небольшой мяч." },
-          { q: "Сколько игроков в команде по лапте?", a: ["6", "8", "10"], correct: 0, explanation: "В классической лапте по 6 игроков." },
-          { q: "Как называется бита для лапты?", a: ["Лапта", "Бита", "Клюшка"], correct: 0, explanation: "Бита называется лапта." },
-          { q: "Какая цель игры в лапту?", a: ["Забить гол", "Выбить мяч за линию", "Забросить мяч в кольцо"], correct: 1, explanation: "Цель — выбить мяч за линию." },
-          { q: "В какой стране лапта наиболее популярна?", a: ["Россия", "Беларусь", "Украина"], correct: 0, explanation: "Лапта — традиционная русская игра, но популярна и в Беларуси." },
-          { q: "Сколько времени длится игра в лапту?", a: ["30 минут", "45 минут", "60 минут"], correct: 1, explanation: "Стандартная игра длится 45 минут." },
-          { q: "Какое качество развивает лапта?", a: ["Силу", "Скорость и ловкость", "Гибкость"], correct: 1, explanation: "Лапта развивает скорость и ловкость." },
-          { q: "С какого возраста можно начинать играть в лапту?", a: ["С 5 лет", "С 7 лет", "С 10 лет"], correct: 1, explanation: "Начинать можно с 7 лет." },
-          { q: "Какая команда побеждает в лапте?", a: ["Забившая больше голов", "Набравшая больше очков", "Выбившая больше игроков"], correct: 1, explanation: "Побеждает команда, набравшая больше очков." },
-          { q: "В каком году лапта была включена в программу Олимпийских игр?", a: ["2010", "Не включена", "2014"], correct: 1, explanation: "Лапта пока не олимпийский вид." }
-        ]
-      },
-      { 
-        id: 'q-girevoy', 
-        title: 'Гиревой спорт', 
-        description: '<p>Гиревой спорт — это циклический вид спорта, где спортсмены поднимают гири максимальное количество раз за отведенное время. Основные упражнения — рывок и толчок. В Беларуси гиревой спорт очень популярен, проводятся чемпионаты и турниры среди разных возрастных категорий.</p>',
-        questions: [
-          { q: "Какой снаряд используется в гиревом спорте?", a: ["Штанга", "Гиря", "Гантель"], correct: 1, explanation: "Основной снаряд — гиря." },
-          { q: "Сколько времени длится классическое выступление гиревика?", a: ["5 минут", "10 минут", "15 минут"], correct: 1, explanation: "Стандартное время — 10 минут." },
-          { q: "Какие два упражнения входят в гиревой спорт?", a: ["Рывок и толчок", "Жим и тяга", "Присед и становая"], correct: 0, explanation: "Основные упражнения — рывок и толчок." },
-          { q: "Какой вес гири используется в соревнованиях?", a: ["16 кг", "24 кг", "32 кг"], correct: 2, explanation: "Мужчины используют гири 32 кг." },
-          { q: "С какого возраста можно заниматься гиревым спортом?", a: ["С 10 лет", "С 14 лет", "С 18 лет"], correct: 1, explanation: "Начинать можно с 14 лет." },
-          { q: "Какое качество развивает гиревой спорт?", a: ["Силу и выносливость", "Гибкость", "Скорость"], correct: 0, explanation: "Гиревой спорт развивает силу и выносливость." },
-          { q: "Сколько попыток дается гиревику?", a: ["1", "2", "3"], correct: 2, explanation: "Дается 3 попытки." },
-          { q: "Как называется федерация гиревого спорта в Беларуси?", a: ["БФГС", "БФС", "БФТ"], correct: 0, explanation: "Белорусская федерация гиревого спорта (БФГС)." },
-          { q: "В каком году гиревой спорт был включен в программу Олимпийских игр?", a: ["2000", "Не включен", "2012"], correct: 1, explanation: "Гиревой спорт не олимпийский вид." },
-          { q: "Какой вес гири используется женщинами?", a: ["16 кг", "24 кг", "32 кг"], correct: 1, explanation: "Женщины используют гири 24 кг." }
-        ]
-      },
-      { 
-        id: 'q-mma', 
-        title: 'Боевые искусства и единоборства', 
-        description: '<p>Беларусь славится своими борцами и представителями единоборств. Александр Кикинёв — чемпион Европы по греко-римской борьбе, а Шота Нармания — мастер спорта, погибший при исполнении служебного долга. В Жлобине ежегодно проводится турнир памяти Шоты Нармания по греко-римской борьбе. Также популярны самбо, дзюдо и бокс.</p>',
-        questions: [
-          { q: "Каким видом борьбы прославился Александр Кикинёв?", a: ["Греко-римская", "Вольная", "Самбо"], correct: 0, explanation: "Кикинёв — чемпион Европы по греко-римской борьбе." },
-          { q: "В честь кого ежегодно проводится турнир по борьбе в Жлобине?", a: ["Шоты Нармания", "Александра Кикинёва", "Василия Руденкова"], correct: 0, explanation: "Турнир памяти Шоты Нармания." },
-          { q: "Кем был Шота Нармания?", a: ["Мастером спорта и капитаном милиции", "Тренером", "Судьей"], correct: 0, explanation: "Он был мастером спорта и капитаном милиции." },
-          { q: "Какие единоборства популярны в Беларуси?", a: ["Самбо, дзюдо, бокс", "Только бокс", "Только борьба"], correct: 0, explanation: "Популярны самбо, дзюдо, бокс и другие." },
-          { q: "Сколько весовых категорий в греко-римской борьбе?", a: ["8", "10", "12"], correct: 0, explanation: "Обычно 8 весовых категорий." },
-          { q: "Что такое самбо?", a: ["Самозащита без оружия", "Вид борьбы", "Бокс"], correct: 0, explanation: "Самбо — самозащита без оружия." },
-          { q: "В каком году самбо было признано олимпийским видом?", a: ["1980", "Не признано", "2000"], correct: 1, explanation: "Самбо пока не олимпийский вид." },
-          { q: "Какой пояс самый высокий в дзюдо?", a: ["Черный", "Красный", "Белый"], correct: 0, explanation: "Черный пояс — самый высокий." },
-          { q: "Сколько минут длится раунд в боксе?", a: ["2", "3", "5"], correct: 1, explanation: "Раунд длится 3 минуты." },
-          { q: "Кто из белорусов был чемпионом мира по боксу?", a: ["Сергей Ляхович", "Александр Кикинёв", "Шота Нармания"], correct: 0, explanation: "Сергей Ляхович — чемпион мира по боксу." }
-        ]
-      }
-    ]
-  },
-  // ----------------------------------------------------------
-  // 3. СПОРТИВНАЯ НАУКА (СЛОВАРЬ ПОНЯТИЙ)
-  // ----------------------------------------------------------
-  science: { 
-    title: 'Спортивная наука', icon: '🏋️', 
-    topics: [
-      { 
-        id: 'q-dictionary', 
-        title: 'Словарь понятий: быстрота, ловкость, сила, выносливость, гибкость', 
-        description: '<p><strong>Быстрота</strong> — способность совершать движения в минимальный отрезок времени.<br><strong>Ловкость</strong> — способность быстро овладевать новыми движениями и перестраивать двигательную деятельность.<br><strong>Сила</strong> — способность преодолевать внешнее сопротивление или противодействовать ему за счет мышечных усилий.<br><strong>Выносливость</strong> — способность длительно выполнять работу без снижения ее эффективности.<br><strong>Гибкость</strong> — способность выполнять движения с большой амплитудой.<br><strong>Координация</strong> — способность согласовывать движения различных частей тела.<br><strong>Осанка</strong> — привычное положение тела при стоянии, ходьбе, сидении.<br><strong>Здоровье</strong> — состояние полного физического, душевного и социального благополучия.<br><strong>Закаливание</strong> — система мероприятий, повышающих устойчивость организма к неблагоприятным условиям.<br><strong>Режим дня</strong> — распределение времени на все виды деятельности и отдыха в течение суток.</p>',
-        questions: [
-          { q: "Что такое быстрота?", a: ["Способность совершать движения в минимальный отрезок времени", "Способность долго бегать", "Способность поднимать тяжести"], correct: 0, explanation: "Быстрота — это способность совершать движения в минимальный отрезок времени." },
-          { q: "Что такое ловкость?", a: ["Способность быстро овладевать новыми движениями", "Способность долго бегать", "Способность высоко прыгать"], correct: 0, explanation: "Ловкость — это способность быстро овладевать новыми движениями и перестраивать двигательную деятельность." },
-          { q: "Что такое сила?", a: ["Способность преодолевать внешнее сопротивление", "Способность быстро бегать", "Способность долго стоять"], correct: 0, explanation: "Сила — это способность преодолевать внешнее сопротивление за счет мышечных усилий." },
-          { q: "Что такое выносливость?", a: ["Способность длительно выполнять работу без снижения эффективности", "Способность быстро бегать", "Способность высоко прыгать"], correct: 0, explanation: "Выносливость — это способность длительно выполнять работу без снижения ее эффективности." },
-          { q: "Что такое гибкость?", a: ["Способность выполнять движения с большой амплитудой", "Способность быстро бегать", "Способность поднимать тяжести"], correct: 0, explanation: "Гибкость — это способность выполнять движения с большой амплитудой." },
-          { q: "Что такое координация?", a: ["Способность согласовывать движения различных частей тела", "Способность быстро бегать", "Способность долго стоять"], correct: 0, explanation: "Координация — это способность согласовывать движения различных частей тела." },
-          { q: "Что такое осанка?", a: ["Привычное положение тела при стоянии, ходьбе, сидении", "Способность быстро бегать", "Способность поднимать тяжести"], correct: 0, explanation: "Осанка — это привычное положение тела." },
-          { q: "Что такое здоровье?", a: ["Состояние полного физического, душевного и социального благополучия", "Отсутствие болезней", "Способность быстро бегать"], correct: 0, explanation: "Здоровье — это состояние полного благополучия." },
-          { q: "Что такое закаливание?", a: ["Система мероприятий, повышающих устойчивость организма", "Способность быстро бегать", "Способность поднимать тяжести"], correct: 0, explanation: "Закаливание повышает устойчивость организма к неблагоприятным условиям." },
-          { q: "Что такое режим дня?", a: ["Распределение времени на все виды деятельности и отдыха", "Способность быстро бегать", "Способность долго стоять"], correct: 0, explanation: "Режим дня — это распределение времени на деятельность и отдых." }
-        ]
-      },
-      { 
-        id: 'q-anatomy', 
-        title: 'Анатомия и физиология: мышцы, пульс, МПК', 
-        description: '<p>Опорно-двигательный аппарат человека состоит из костей, мышц и суставов. Мышцы делятся на скелетные, гладкие и сердечную. Пульс — это колебание стенок сосудов, вызванное работой сердца. Нормальный пульс в покое у тренированного спортсмена — 40–50 уд/мин, у нетренированного — 60–80 уд/мин. МПК (максимальное потребление кислорода) — ключевой показатель выносливости. Чем выше МПК, тем больше кислорода мышцы могут использовать для производства энергии.</p>',
-        questions: [
-          { q: "Что такое МПК?", a: ["Максимальное потребление кислорода", "Максимальный пульс", "Максимальная сила"], correct: 0, explanation: "МПК — это максимальное потребление кислорода." },
-          { q: "Какой пульс у тренированного спортсмена?", a: ["40–50 уд/мин", "60–80 уд/мин", "80–100 уд/мин"], correct: 0, explanation: "У тренированного спортсмена пульс в покое 40–50 уд/мин." },
-          { q: "Что такое пульс?", a: ["Колебание стенок сосудов", "Частота дыхания", "Температура тела"], correct: 0, explanation: "Пульс — это колебание стенок сосудов." },
-          { q: "Сколько литров крови перекачивает сердце за сутки?", a: ["1000 литров", "5000 литров", "10000 литров"], correct: 2, explanation: "Сердце перекачивает около 10000 литров за сутки." },
-          { q: "Какие мышцы являются самыми крупными?", a: ["Скелетные", "Гладкие", "Сердечная"], correct: 0, explanation: "Скелетные мышцы — самые крупные." },
-          { q: "Что такое выносливость?", a: ["Способность долго выполнять работу", "Способность быстро бегать", "Способность высоко прыгать"], correct: 0, explanation: "Выносливость — это способность долго выполнять работу." },
-          { q: "Какой вид спорта развивает выносливость?", a: ["Марафон", "Спринт", "Прыжки в длину"], correct: 0, explanation: "Марафон — лучший пример развития выносливости." },
-          { q: "Что такое аэробная нагрузка?", a: ["Нагрузка с кислородом", "Нагрузка без кислорода", "Нагрузка с задержкой дыхания"], correct: 0, explanation: "Аэробная нагрузка — это нагрузка с достаточным поступлением кислорода." },
-          { q: "Что такое анаэробная нагрузка?", a: ["Нагрузка без кислорода", "Нагрузка с кислородом", "Нагрузка на гибкость"], correct: 0, explanation: "Анаэробная нагрузка — это нагрузка без достаточного поступления кислорода." },
-          { q: "Какой пульс максимальный у человека?", a: ["200 уд/мин", "220 уд/мин", "240 уд/мин"], correct: 1, explanation: "Максимальный пульс примерно 220 минус возраст." }
-        ]
-      }
-    ]
-  },
-  // ----------------------------------------------------------
-  // 4. СПОРТИВНЫЕ ИГРЫ
-  // ----------------------------------------------------------
-  games: { 
-    title: 'Спортивные игры', icon: '⚽', 
-    topics: [
-      { 
-        id: 'q-foot-1982', 
-        title: 'Футбол: история и правила', 
-        description: '<p>Минское «Динамо» в 1982 году стало первым советским клубом, выигравшим европейский турнир — Кубок обладателей кубков. Победу в финале принес гол Сергея Алейникова. В современном футболе важную роль играют жесты судей: поднятая рука означает свободный удар, а скрещенные руки — офсайд. Также сейчас используется система VAR для видеопомощи арбитрам. В футболе на поле выходят 11 игроков от каждой команды, матч длится 90 минут (2 тайма по 45).</p>',
-        questions: [
-          { q: "Кто забил победный гол в финале Кубка обладателей кубков 1982 года?", a: ["Сергей Алейников", "Юрий Пудышев", "Игорь Гуринович"], correct: 0, explanation: "Сергей Алейников забил тот самый исторический гол." },
-          { q: "Что означает жест судьи с поднятой вверх рукой?", a: ["Гол", "Свободный удар", "Офсайд"], correct: 1, explanation: "Поднятая рука означает свободный или штрафной удар." },
-          { q: "Сколько игроков в футбольной команде?", a: ["10", "11", "12"], correct: 1, explanation: "В футболе на поле выходят 11 игроков." },
-          { q: "Как называется европейский турнир, который выиграло «Динамо»?", a: ["Кубок обладателей кубков", "Лига чемпионов", "Лига Европы"], correct: 0, explanation: "Это был Кубок обладателей кубков." },
-          { q: "В каком году минское «Динамо» выиграло европейский трофей?", a: ["1982", "1984", "1986"], correct: 0, explanation: "Это произошло в 1982 году." },
-          { q: "Что такое VAR?", a: ["Видеопомощь арбитрам", "Ворота", "Мяч"], correct: 0, explanation: "VAR — это система видеопомощи арбитрам." },
-          { q: "Сколько времени длится футбольный матч?", a: ["60 минут", "90 минут", "120 минут"], correct: 1, explanation: "Стандартный матч длится 90 минут." },
-          { q: "Что такое офсайд?", a: ["Положение вне игры", "Гол", "Нарушение"], correct: 0, explanation: "Офсайд — это положение вне игры." },
-          { q: "Сколько замен разрешено в современном футболе?", a: ["3", "5", "7"], correct: 1, explanation: "Сейчас разрешено 5 замен." },
-          { q: "Какой стадион является домашним для минского «Динамо»?", a: ["Динамо", "Трактор", "Спартак"], correct: 0, explanation: "Стадион «Динамо» в Минске." }
-        ]
-      },
-      { 
-        id: 'q-hand-seoul', 
-        title: 'Гандбол: триумф в Сеуле', 
-        description: '<p>Гандбольная команда СКА (Минск) под руководством легендарного тренера Спартака Мироновича выиграла золотые медали на Олимпиаде 1988 года в Сеуле. Эта победа стала одной из самых ярких страниц в истории белорусского спорта. В гандболе разрешено делать не более трех шагов с мячом, после чего нужно выполнить бросок или передачу. На поле выходят 7 игроков от каждой команды, матч длится 60 минут (2 тайма по 30).</p>',
-        questions: [
-          { q: "Какая команда выиграла золото Олимпиады-1988 в Сеуле?", a: ["Гандболисты СКА Минск", "Баскетболисты СССР", "Волейболисты СССР"], correct: 0, explanation: "СКА (Минск) под руководством Спартака Мироновича выиграла золото в Сеуле." },
-          { q: "Сколько шагов можно сделать с мячом в гандболе?", a: ["2", "3", "5"], correct: 1, explanation: "Разрешено не более 3 шагов с мячом." },
-          { q: "Сколько игроков в гандбольной команде?", a: ["5", "6", "7"], correct: 2, explanation: "В гандболе на поле выходят 7 игроков." },
-          { q: "Кто был тренером СКА (Минск) в 1988 году?", a: ["Спартак Миронович", "Иван Петров", "Сергей Иванов"], correct: 0, explanation: "Легендарный тренер Спартак Миронович." },
-          { q: "В каком году проходила Олимпиада в Сеуле?", a: ["1984", "1988", "1992"], correct: 1, explanation: "Олимпиада в Сеуле проходила в 1988 году." },
-          { q: "Сколько времени длится гандбольный матч?", a: ["60 минут", "90 минут", "120 минут"], correct: 0, explanation: "Гандбольный матч длится 60 минут." },
-          { q: "Что такое пенальти в гандболе?", a: ["7-метровый бросок", "Штрафной", "Угловой"], correct: 0, explanation: "В гандболе пенальти — это 7-метровый бросок." },
-          { q: "Какой размер гандбольного мяча?", a: ["Меньше футбольного", "Больше футбольного", "Такой же"], correct: 0, explanation: "Гандбольный мяч меньше футбольного." },
-          { q: "Сколько замен разрешено в гандболе?", a: ["3", "5", "Неограниченно"], correct: 2, explanation: "В гандболе неограниченное количество замен." },
-          { q: "Какой цвет карточек используется в гандболе?", a: ["Желтая и красная", "Только красная", "Только желтая"], correct: 0, explanation: "Используются желтая и красная карточки." }
-        ]
-      },
-      { 
-        id: 'q-hockey', 
-        title: 'Хоккей: правила и жесты судей', 
-        description: '<p>Хоккей — один из самых динамичных видов спорта. Судьи используют специальные жесты для сигналов: скрещенные перед грудью руки означают проброс (icing), а поднятая рука — отложенный штраф. В Беларуси хоккей очень популярен, особенно в Жлобине, где базируется ХК «Металлург». На льду одновременно играют 6 игроков от каждой команды: 5 полевых и 1 вратарь. Матч состоит из 3 периодов по 20 минут.</p>',
-        questions: [
-          { q: "Что означает жест судьи, когда он скрещивает руки перед грудью?", a: ["Проброс", "Офсайд", "Удаление"], correct: 0, explanation: "Скрещенные перед грудью руки означают «проброс» (icing)." },
-          { q: "Сколько игроков обычно находится на льду от одной команды?", a: ["5", "6", "7"], correct: 1, explanation: "На льду 6 игроков: 5 полевых и 1 вратарь." },
-          { q: "Сколько периодов в хоккейном матче?", a: ["2", "3", "4"], correct: 1, explanation: "Хоккейный матч состоит из 3 периодов." },
-          { q: "Сколько времени длится один период?", a: ["15 минут", "20 минут", "25 минут"], correct: 1, explanation: "Один период длится 20 минут." },
-          { q: "Что такое «проброс»?", a: ["Выброс шайбы за красную линию", "Гол", "Удар"], correct: 0, explanation: "Проброс — это выброс шайбы за красную линию." },
-          { q: "Какой клуб базируется в Жлобине?", a: ["Металлург", "Динамо", "Юность"], correct: 0, explanation: "ХК «Металлург-Жлобин»." },
-          { q: "Сколько игроков в хоккейной команде всего?", a: ["15", "20", "25"], correct: 1, explanation: "В заявке команды обычно 20 игроков." },
-          { q: "Что такое «буллит»?", a: ["Штрафной бросок", "Удаление", "Гол"], correct: 0, explanation: "Буллит — это штрафной бросок." },
-          { q: "Какой лед используется в хоккее?", a: ["Искусственный", "Натуральный", "Смешанный"], correct: 0, explanation: "В хоккее используется искусственный лед." },
-          { q: "Сколько судей на льду в хоккее?", a: ["2", "3", "4"], correct: 1, explanation: "Обычно на льду 3 судьи." }
-        ]
-      },
-      { 
-        id: 'q-basket', 
-        title: 'Баскетбол: история и правила', 
-        description: '<p>Баскетбол — это игра с мячом и кольцом, где цель — забросить мяч в корзину соперника. В Беларуси мужская команда «Цмоки-Минск» успешно выступает в Единой лиге ВТБ, а женская «Горизонт» — в еврокубках. На атаку команде отводится 24 секунды. На площадке одновременно находятся по 5 игроков от каждой команды. Матч длится 40 минут (4 четверти по 10).</p>',
-        questions: [
-          { q: "Сколько игроков от одной команды на площадке?", a: ["5", "6", "7"], correct: 0, explanation: "В баскетболе на площадке по 5 игроков." },
-          { q: "Сколько времени дается на атаку?", a: ["10 сек", "24 сек", "30 сек"], correct: 1, explanation: "На атаку дается 24 секунды." },
-          { q: "Сколько очков дают за штрафной бросок?", a: ["1", "2", "3"], correct: 0, explanation: "За штрафной бросок дают 1 очко." },
-          { q: "Сколько очков дают за бросок из-за дуги?", a: ["1", "2", "3"], correct: 2, explanation: "За бросок из-за трехочковой линии дают 3 очка." },
-          { q: "Как называется мужская баскетбольная команда Беларуси?", a: ["Цмоки-Минск", "Динамо", "Горизонт"], correct: 0, explanation: "Мужская команда — «Цмоки-Минск»." },
-          { q: "Сколько времени длится баскетбольный матч?", a: ["40 минут", "48 минут", "60 минут"], correct: 0, explanation: "Матч длится 40 минут." },
-          { q: "Что такое дриблинг?", a: ["Ведение мяча", "Бросок", "Передача"], correct: 0, explanation: "Дриблинг — это ведение мяча." },
-          { q: "Сколько замен разрешено в баскетболе?", a: ["3", "5", "Неограниченно"], correct: 2, explanation: "В баскетболе неограниченное количество замен." },
-          { q: "Какой размер баскетбольного мяча?", a: ["Меньше футбольного", "Больше футбольного", "Такой же"], correct: 1, explanation: "Баскетбольный мяч больше футбольного." },
-          { q: "Что такое «данк»?", a: ["Бросок сверху", "Передача", "Ведение"], correct: 0, explanation: "Данк — это бросок сверху." }
-        ]
-      }
-    ]
-  },
-  // ----------------------------------------------------------
-  // 5. ЛЕГЕНДЫ СПОРТА
-  // ----------------------------------------------------------
-  legends: { 
-    title: 'Легенды спорта', icon: '🏆', 
-    topics: [
-      { 
-        id: 'q-leg-sherbo', 
-        title: 'Виталий Щербо', 
-        description: '<p>Виталий Щербо — белорусский гимнаст, который установил абсолютный мировой рекорд, завоевав 6 золотых медалей на одной Олимпиаде (Барселона-1992). Это достижение не побито до сих пор. Он также является многократным чемпионом мира и Европы. Его имя золотыми буквами вписано в историю мирового спорта.</p>',
-        questions: [
-          { q: "Сколько золотых медалей завоевал Щербо в Барселоне?", a: ["4", "6", "5"], correct: 1, explanation: "Он выиграл 6 золотых медалей — мировой рекорд." },
-          { q: "В каком виде спорта выступал Щербо?", a: ["Гимнастика", "Плавание", "Легкая атлетика"], correct: 0, explanation: "Щербо — легендарный гимнаст." },
-          { q: "Сколько всего олимпийских медалей у Щербо?", a: ["6", "8", "10"], correct: 2, explanation: "У Щербо 10 олимпийских медалей." },
-          { q: "В каком году Щербо завершил карьеру?", a: ["1996", "1992", "2000"], correct: 0, explanation: "Он завершил карьеру после Олимпиады 1996 года." },
-          { q: "Сколько чемпионатов мира выиграл Щербо?", a: ["3", "5", "7"], correct: 0, explanation: "Щербо — трехкратный чемпион мира." },
-          { q: "Какой снаряд принес Щербо больше всего золота?", a: ["Вольные упражнения", "Кольца", "Конь"], correct: 0, explanation: "Больше всего золота в вольных упражнениях." },
-          { q: "В каком городе родился Щербо?", a: ["Минск", "Гомель", "Могилев"], correct: 0, explanation: "Щербо родился в Минске." },
-          { q: "Сколько золотых медалей выиграл Щербо на Олимпиаде в Атланте?", a: ["0", "1", "2"], correct: 0, explanation: "В Атланте он не выиграл золото." },
-          { q: "Какой титул имеет Щербо?", a: ["Заслуженный мастер спорта", "Мастер спорта", "Кандидат в мастера спорта"], correct: 0, explanation: "Щербо — заслуженный мастер спорта." },
-          { q: "Сколько лет было Щербо, когда он выиграл 6 золотых медалей?", a: ["20", "22", "24"], correct: 0, explanation: "Ему было 20 лет." }
-        ]
-      },
-      { 
-        id: 'q-leg-domracheva', 
-        title: 'Дарья Домрачева', 
-        description: '<p>Дарья Домрачева — легендарная белорусская биатлонистка, которая стала первой в истории женщиной, выигравшей три золотые медали на одной зимней Олимпиаде (Сочи-2014). За этот выдающийся результат ей было присвоено звание Героя Беларуси. Она является одной из самых титулованных спортсменок в истории Беларуси.</p>',
-        questions: [
-          { q: "Сколько золотых медалей выиграла Домрачева в Сочи-2014?", a: ["2", "3", "4"], correct: 1, explanation: "Она выиграла 3 золотые медали." },
-          { q: "В каком виде спорта выступала Домрачева?", a: ["Биатлон", "Лыжные гонки", "Фигурное катание"], correct: 0, explanation: "Домрачева — биатлонистка." },
-          { q: "Сколько всего олимпийских медалей у Домрачевой?", a: ["4", "5", "6"], correct: 0, explanation: "У неё 4 медали (3 золота и 1 бронза)." },
-          { q: "Какое звание присвоено Домрачевой за успех в Сочи?", a: ["Герой Беларуси", "Мастер спорта", "Заслуженный тренер"], correct: 0, explanation: "За выдающийся результат ей присвоено звание Героя Беларуси." },
-          { q: "Сколько раз Домрачева становилась чемпионкой мира?", a: ["2", "3", "4"], correct: 0, explanation: "Домрачева — двукратная чемпионка мира." },
-          { q: "В каком году Домрачева завершила карьеру?", a: ["2018", "2016", "2020"], correct: 0, explanation: "Она объявила о завершении карьеры в 2018 году." },
-          { q: "Какой вид гонки принес Домрачевой первое золото в Сочи?", a: ["Спринт", "Гонка преследования", "Масс-старт"], correct: 0, explanation: "Первое золото было в спринте." },
-          { q: "Сколько биатлонистов представляли Беларусь на Олимпиаде в Сочи?", a: ["6", "8", "10"], correct: 0, explanation: "Беларусь представляли 6 биатлонистов." },
-          { q: "Какой еще белорусский биатлонист выиграл медаль в Сочи-2014?", a: ["Сергей Новиков", "Дарья Домрачева", "Надежда Скардино"], correct: 2, explanation: "Надежда Скардино выиграла бронзу." },
-          { q: "Сколько золотых медалей завоевала Беларусь на Олимпиаде в Сочи?", a: ["3", "4", "5"], correct: 0, explanation: "Все три золота завоевала Домрачева." }
-        ]
-      },
-      { 
-        id: 'q-leg-nesterenko', 
-        title: 'Юлия Нестеренко', 
-        description: '<p>Юлия Нестеренко — белорусская легкоатлетка, которая сенсационно выиграла золотую медаль в беге на 100 метров на Олимпиаде в Афинах (2004). За феноменальную скорость и неожиданную победу её прозвали «Белорусской молнией». Это одна из самых ярких побед в истории белорусской легкой атлетики.</p>',
-        questions: [
-          { q: "Какую дистанцию она пробежала быстрее всех в Афинах?", a: ["100 метров", "200 метров", "400 метров"], correct: 0, explanation: "Нестеренко выиграла золото на 100 метров." },
-          { q: "В каком году Нестеренко выиграла Олимпиаду?", a: ["2004", "2008", "2012"], correct: 0, explanation: "Это была Олимпиада в Афинах (2004)." },
-          { q: "Как прозвали Нестеренко?", a: ["Белорусская молния", "Королева спорта", "Золотая рыбка"], correct: 0, explanation: "За скорость её прозвали «Белорусской молнией»." },
-          { q: "Сколько олимпийских медалей у Нестеренко?", a: ["1", "2", "3"], correct: 0, explanation: "У неё одна золотая медаль." },
-          { q: "В каком возрасте Нестеренко выиграла золото?", a: ["22", "24", "26"], correct: 0, explanation: "Ей было 22 года." },
-          { q: "Какой еще вид спорта она пробовала?", a: ["Прыжки в длину", "Плавание", "Гимнастика"], correct: 0, explanation: "Она также пробовала прыжки в длину." },
-          { q: "Сколько раз Нестеренко становилась чемпионкой Европы?", a: ["1", "2", "3"], correct: 0, explanation: "Она — чемпионка Европы 2004 года." },
-          { q: "В каком году Нестеренко завершила карьеру?", a: ["2012", "2008", "2016"], correct: 0, explanation: "Она завершила карьеру в 2012 году." },
-          { q: "Какой рекорд Беларуси установила Нестеренко?", a: ["100 метров", "200 метров", "400 метров"], correct: 0, explanation: "Она установила рекорд Беларуси на 100 метров." },
-          { q: "Сколько золотых медалей выиграла Беларусь на Олимпиаде 2004 года?", a: ["2", "3", "4"], correct: 0, explanation: "Беларусь выиграла 2 золотые медали." }
-        ]
-      },
-      { 
-        id: 'q-leg-others', 
-        title: 'Другие легенды', 
-        description: '<p>Василий Руденков — олимпийский чемпион 1960 года по метанию молота. Владимир Ловецкий — серебряный призер Олимпиады-1972 в эстафете 4×100 м. Николай Киров — бронзовый призер Олимпиады-1980 в беге на 800 м. Александр Кикинёв — чемпион Европы по греко-римской борьбе. Юрий Дубинин — участник Олимпиады-2008. Игорь Петренко — участник двух Олимпиад. Эти спортсмены внесли огромный вклад в историю белорусского спорта.</p>',
-        questions: [
-          { q: "Кто стал олимпийским чемпионом 1960 года по метанию молота?", a: ["Василий Руденков", "Владимир Ловецкий", "Николай Киров"], correct: 0, explanation: "Василий Руденков — олимпийский чемпион 1960 года." },
-          { q: "В каком виде спорта выступал Владимир Ловецкий?", a: ["Эстафета 4×100 м", "Метание молота", "Бег на 800 м"], correct: 0, explanation: "Ловецкий — серебряный призер в эстафете 4×100 м." },
-          { q: "Какую медаль завоевал Николай Киров на Олимпиаде-1980?", a: ["Бронзовую", "Серебряную", "Золотую"], correct: 0, explanation: "Киров — бронзовый призер в беге на 800 м." },
-          { q: "Кто из белорусов был чемпионом Европы по греко-римской борьбе?", a: ["Александр Кикинёв", "Юрий Дубинин", "Игорь Петренко"], correct: 0, explanation: "Александр Кикинёв — чемпион Европы." },
-          { q: "Кто из белорусов участвовал в Олимпиаде-2008?", a: ["Юрий Дубинин", "Василий Руденков", "Николай Киров"], correct: 0, explanation: "Юрий Дубинин — участник Олимпиады-2008." },
-          { q: "Кто из белорусов участвовал в двух Олимпиадах?", a: ["Игорь Петренко", "Александр Кикинёв", "Владимир Ловецкий"], correct: 0, explanation: "Игорь Петренко — участник двух Олимпиад." },
-          { q: "В каком году Василий Руденков стал олимпийским чемпионом?", a: ["1960", "1964", "1968"], correct: 0, explanation: "Он стал чемпионом в 1960 году." },
-          { q: "Какой вид спорта принес Василию Руденкову золото?", a: ["Метание молота", "Бег", "Прыжки"], correct: 0, explanation: "Метание молота." },
-          { q: "Сколько всего олимпийских медалей у белорусских легкоатлетов?", a: ["Более 10", "5", "2"], correct: 0, explanation: "Более 10 медалей." },
-          { q: "Кто из белорусов был капитаном милиции?", a: ["Шота Нармания", "Александр Кикинёв", "Юрий Дубинин"], correct: 0, explanation: "Шота Нармания — капитан милиции." }
+          { q: "Кто из белорусов первым завоевал олимпийскую медаль (серебро) в 1956 году?", a: ["Михаил Кривоносов", "Виталий Щербо", "Александр Кикинёв"], correct: 0, explanation: "Михаил Кривоносов взял серебро в Мельбурне." },
+          { q: "В каком виде спорта выступал Михаил Кривоносов?", a: ["Легкая атлетика", "Гимнастика", "Борьба"], correct: 0, explanation: "Кривоносов был метателем молота." }
         ]
       }
     ]
   }
 };
-// ============================================================
-// КВЕСТ "СПОРТИВНЫЙ МАРШРУТ" (15 ВОПРОСОВ)
-// ============================================================
-const questContainer = document.getElementById('questContainer');
 
-const QUEST_DATA = [
-  // ЭТАП 1: ЗНАМЕНИТЫЕ ИМЕНА
-  { 
-    stage: 1, type: 'fact', image: "🥇",
-    question: "Этот спортсмен принес первое олимпийское золото Жлобину в метании молота. Назови его фамилию.", 
-    answers: ["Василий Руденков", "Владимир Ловецкий", "Николай Киров"], 
-    correct: 0,
-    explanation: "Василий Руденков — олимпийский чемпион 1960 года по метанию молота."
-  },
-  { 
-    stage: 1, type: 'fact', image: "🤼",
-    question: "Этого борца помнят не только как спортсмена, но и как капитана милиции. В его честь ежегодно проходит турнир.", 
-    answers: ["Александр Кикинёв", "Шота Нармания", "Игорь Петренко"], 
-    correct: 1,
-    explanation: "Шота Нармания — мастер спорта и капитан милиции, погибший при исполнении."
-  },
-  { 
-    stage: 1, type: 'fact', image: "🏒",
-    question: "Этот воспитанник жлобинской школы был выбран на драфте НХЛ под 2-м номером!", 
-    answers: ["Виталий Пинчук", "Артём Левшунов", "Егор Бориков"], 
-    correct: 1,
-    explanation: "Артём Левшунов был выбран «Чикаго» под общим 2-м номером на драфте НХЛ."
-  },
-
-  // ЭТАП 2: ТАЙНЫ АРЕН
-  { 
-    stage: 2, type: 'fact', image: "🏟️",
-    question: "На каком стадионе проходят главные футбольные матчи города?", 
-    answers: ["Спартак", "Городской стадион", "Динамо"], 
-    correct: 1,
-    explanation: "Главная площадка для футбола в Жлобине — Городской стадион."
-  },
-  { 
-    stage: 2, type: 'anagram', image: "🔠",
-    question: "Собери из букв название арены, где тренируются хоккеисты «Металлурга»:", 
-    anagram: "ЛЕДОВЫЙ ДВОРЕЦ",
-    answers: ["ЛЕДОВЫЙ ДВОРЕЦ", "ДВОРЕЦ СПОРТА", "АРЕНА МЕТАЛЛУРГ"], 
-    correct: 0,
-    explanation: "ХК «Металлург-Жлобин» проводит домашние матчи в Ледовом дворце."
-  },
-  { 
-    stage: 2, type: 'fact', image: "🏊",
-    question: "Какой объект имеет 50-метровые дорожки для плавания?", 
-    answers: ["Аквапарк", "Плавательный бассейн", "Озеро"], 
-    correct: 1,
-    explanation: "В Жлобине есть современный плавательный бассейн с 50-метровыми дорожками."
-  },
-
-  // ЭТАП 3: ДЕТЕКТИВ НА КАРТЕ
-  { 
-    stage: 3, type: 'fact', image: "🎉",
-    question: "В каком году Жлобин принимал II Игры стран СНГ?", 
-    answers: ["2021", "2023", "2025"], 
-    correct: 1,
-    explanation: "В 2023 году Жлобин стал одной из площадок II Игр стран СНГ (соревнования по самбо)."
-  },
-  { 
-    stage: 3, type: 'fact', image: "🏆",
-    question: "Этот жлобинский биатлонист завоевал серебро Олимпиады-2010 в Ванкувере.", 
-    answers: ["Сергей Новиков", "Артём Левшунов", "Даниил Малышев"], 
-    correct: 0,
-    explanation: "Сергей Новиков — серебряный призёр Олимпиады 2010 года в биатлоне."
-  },
-  { 
-    stage: 3, type: 'fact', image: "🤾",
-    question: "Какая женская волейбольная команда играет в Жлобине?", 
-    answers: ["«Искра»", "«Металлург»", "«Динамо»"], 
-    correct: 0,
-    explanation: "Женская волейбольная команда «Искра» базируется в Жлобине."
-  },
-
-  // ЭТАП 4: СПОРТИВНЫЕ СЕКРЕТЫ
-  { 
-    stage: 4, type: 'fact', image: "🏋️",
-    question: "Сколько мест вмещает Дворец игровых видов спорта в Жлобине?", 
-    answers: ["500", "1500", "5000"], 
-    correct: 1,
-    explanation: "Дворец игровых видов спорта рассчитан на 1500 мест."
-  },
-  { 
-    stage: 4, type: 'fact', image: "🎿",
-    question: "Сколько километров составляет лыжероллерная трасса в Жлобине?", 
-    answers: ["1 км", "2,5 км", "5 км"], 
-    correct: 1,
-    explanation: "Лыжероллерная трасса в Жлобине имеет протяжённость 2,5 км."
-  },
-  { 
-    stage: 4, type: 'fact', image: "🚣",
-    question: "Какой объект называется «Флотилия на Днепре»?", 
-    answers: ["Гребная база", "Лыжероллерная трасса", "Плавательный бассейн"], 
-    correct: 0,
-    explanation: "Гребная база на берегу Днепра — место для академической гребли и гребли на байдарках."
-  },
-
-  // ЭТАП 5: ФИНАЛЬНЫЙ РАУНД
-  { 
-    stage: 5, type: 'fact', image: "🧠",
-    question: "Какой вид спорта прославил Василия Руденкова?", 
-    answers: ["Метание молота", "Плавание", "Бокс"], 
-    correct: 0,
-    explanation: "Василий Руденков — олимпийский чемпион 1960 года по метанию молота."
-  },
-  { 
-    stage: 5, type: 'fact', image: "🎯",
-    question: "Где готовят будущих чемпионов в Жлобине?", 
-    answers: ["Школа №1", "СДЮШОР", "ДЮСШ"], 
-    correct: 1,
-    explanation: "Жлобинская районная СДЮШОР — кузница будущих чемпионов."
-  },
-  { 
-    stage: 5, type: 'fact', image: "🏅",
-    question: "Кто из белорусских гимнастов установил мировой рекорд — 6 золотых медалей на одной Олимпиаде?", 
-    answers: ["Виталий Щербо", "Александр Кикинёв", "Михаил Кривоносов"], 
-    correct: 0,
-    explanation: "Виталий Щербо выиграл 6 золотых медалей на Олимпиаде в Барселоне (1992)."
-  }
-];
-
-let currentQuestStep = 0;
-let questScore = 0;
-let questLives = 3;
-let questTimer = null;
-let questTimeLeft = 30;
-
-window.renderQuest = function() {
-  if (!questContainer) return;
-
-  if (questLives <= 0) {
-    questContainer.innerHTML = `
-      <div style="text-align: center; padding: 20px;">
-        <h3 style="font-size: 2rem; color: #ef4444; margin-bottom: 20px;">💔 Игра окончена</h3>
-        <p style="font-size: 1.2rem; margin-bottom: 30px;">Ты потерял все жизни. Ты не смог восстановить историю города!</p>
-        <button class="btn" onclick="restartQuest()">Попробовать снова</button>
-      </div>
-    `;
-    return;
-  }
-
-  if (currentQuestStep >= QUEST_DATA.length) {
-    let title = "🏆 Победа!";
-    let text = `Отличный результат! Ты набрал ${questScore} из ${QUEST_DATA.length} баллов!`;
-    let showSecretBtn = false;
-
-    if (questScore >= 12) {
-      title = "🌟 Настоящий эксперт!";
-      text = `Превосходно! ${questScore} из ${QUEST_DATA.length} баллов. Ты знаешь спорт Жлобина на отлично! Но самое интересное...`;
-      showSecretBtn = true;
-      if (typeof window.revealSecretMarker === 'function') window.revealSecretMarker();
-    }
-
-    let secretButtonHTML = showSecretBtn 
-      ? `<button class="btn" style="margin-top: 20px; background: var(--accent); width: 100%;" onclick="document.querySelector('[data-page-link=\\'home\\']').click(); setTimeout(() => { document.getElementById('map').scrollIntoView({behavior: 'smooth'}); }, 100);">🗺️ Открыть карту и найти секрет!</button>` 
-      : '';
-
-    questContainer.innerHTML = `
-      <div style="text-align: center; padding: 20px;">
-        <h3 style="font-size: 2rem; color: var(--primary); margin-bottom: 20px;">${title}</h3>
-        <p style="font-size: 1.2rem; margin-bottom: 20px;">${text}</p>
-        ${secretButtonHTML}
-        <button class="btn" style="margin-top: 10px; border: 2px solid var(--primary); background: transparent; color: var(--primary);" onclick="restartQuest()">Пройти заново</button>
-      </div>
-    `;
-    return;
-  }
-
-  const q = QUEST_DATA[currentQuestStep];
-  const currentStage = q.stage;
-  let stageName = currentStage === 1 ? "Знаменитые имена" : currentStage === 2 ? "Тайны арен" : currentStage === 3 ? "Детектив на карте" : currentStage === 4 ? "Спортивные секреты" : "Финальный раунд";
-  let hearts = '❤️'.repeat(questLives) + '🖤'.repeat(3 - questLives);
-
-  if (questTimer) clearInterval(questTimer);
-  questTimeLeft = 30;
-  document.getElementById('questTimerDisplay')?.remove();
-
-  questContainer.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-weight: 800; color: var(--text-muted);">
-      <div>Этап ${currentStage}: ${stageName}</div>
-      <div id="questTimerDisplay" style="font-size: 1.2rem; color: var(--primary);">⏱️ 30с</div>
-      <div style="font-size: 1.2rem;">${hearts}</div>
-    </div>
-    <div style="text-align: center; margin-bottom: 20px; font-weight: 800; color: var(--text-muted);">
-      Вопрос ${currentQuestStep + 1} из ${QUEST_DATA.length}
-    </div>
-    <div class="quiz-question">
-      <div style="font-size: 5rem; text-align: center; margin-bottom: 15px; line-height: 1;">${q.image}</div>
-      <h4 style="text-align: center; font-size: 1.2rem; margin-bottom: 20px;">${q.question}</h4>
-      ${q.type === 'anagram' ? `<div style="text-align:center; font-size:1.5rem; letter-spacing: 5px; color: var(--primary); margin-bottom: 15px; font-weight: 900;">${q.anagram.split('').sort(() => 0.5 - Math.random()).join(' ')}</div>` : ''}
-      <div id="questOptions" style="margin-top: 10px;"></div>
-    </div>
-  `;
-
-  const timerEl = document.getElementById('questTimerDisplay');
-  questTimer = setInterval(() => {
-    questTimeLeft--;
-    if (timerEl) timerEl.textContent = `⏱️ ${questTimeLeft}с`;
-    if (questTimeLeft <= 0) {
-      clearInterval(questTimer);
-      const optionsWrap = document.getElementById('questOptions');
-      if (optionsWrap) {
-        optionsWrap.querySelectorAll('.quiz-option').forEach(o => o.dataset.locked = '1');
-        questLives--;
-        const explDiv = document.createElement('div');
-        explDiv.className = 'quiz-explanation';
-        explDiv.innerHTML = `<strong>⏰ Время вышло!</strong> Правильный ответ: ${q.answers[q.correct]}`;
-        optionsWrap.appendChild(explDiv);
-        setTimeout(() => {
-          currentQuestStep++;
-          renderQuest();
-        }, 2500);
-      }
-    }
-  }, 1000);
-
-  const optionsWrap = document.getElementById('questOptions');
-  q.answers.forEach((ans, index) => {
-    const opt = document.createElement('div');
-    opt.className = 'quiz-option';
-    opt.textContent = ans;
-    opt.onclick = () => {
-      if (opt.dataset.locked) return;
-      clearInterval(questTimer);
-      const allOpts = optionsWrap.querySelectorAll('.quiz-option');
-      allOpts.forEach(o => o.dataset.locked = '1');
-
-      if (index === q.correct) {
-        opt.classList.add('correct');
-        questScore++;
-      } else {
-        opt.classList.add('incorrect');
-        allOpts[q.correct].classList.add('correct');
-        questLives--;
-      }
-      const explDiv = document.createElement('div');
-      explDiv.className = 'quiz-explanation';
-      explDiv.innerHTML = `<strong>💡 Объяснение:</strong> ${q.explanation}`;
-      optionsWrap.appendChild(explDiv);
-      setTimeout(() => {
-        currentQuestStep++;
-        renderQuest();
-      }, 3000);
-    };
-    optionsWrap.appendChild(opt);
-  });
-};
-
-window.restartQuest = function() {
-  if (questTimer) clearInterval(questTimer);
-  currentQuestStep = 0;
-  questScore = 0;
-  questLives = 3;
-  renderQuest();
-};
-
-document.querySelectorAll('[data-page-link="quest"]').forEach(link => {
-  link.addEventListener('click', () => {
-    setTimeout(() => {
-      if (currentQuestStep >= QUEST_DATA.length) restartQuest();
-      else renderQuest();
-    }, 50);
-  });
-});
-// ============================================================
-// МОБИЛЬНОЕ МЕНЮ (БУРГЕР)
-// ============================================================
-const navToggle = document.getElementById('navToggle');
-const mainNav = document.getElementById('mainNav');
-
-if (navToggle && mainNav) {
-  navToggle.addEventListener('click', () => {
-    mainNav.classList.toggle('is-open');
-    navToggle.classList.toggle('is-active');
-  });
-}
-// ============================================================
-// ТЕСТЫ: РЕНДЕР И ЗАПУСК
-// ============================================================
 const quizContainer = document.getElementById('quizContainer');
 
 window.renderQuizTiles = function() {
@@ -1975,12 +1117,6 @@ window.renderQuizTopics = function(blockKey) {
               <div style="flex: 1; min-width: 200px; font-weight: 800; color: var(--text); font-size: 1.1rem;">${t.title}</div>
               <button class="btn" style="padding: 10px 20px; font-size: 0.85rem;" onclick="renderQuizQuestions('${blockKey}', '${t.id}')">Начать тест</button>
             </div>
-            ${t.description ? `
-              <details class="quiz-theory-box">
-                <summary>Показать теорию перед тестом</summary>
-                <div>${t.description}</div>
-              </details>
-            ` : ''}
           </div>
         `).join('')}
       </div>
@@ -2016,21 +1152,16 @@ window.renderQuizQuestions = function(blockKey, topicId) {
     const qEl = document.createElement('div');
     qEl.className = 'quiz-question';
     qEl.innerHTML = `<h4>${qi + 1}. ${q.q}</h4>`;
-    
     const optionsWrap = document.createElement('div');
-    
     q.a.forEach((ans, ai) => {
       const opt = document.createElement('div');
       opt.className = 'quiz-option';
       opt.textContent = ans;
-      
       opt.addEventListener('click', () => {
         if (optionsWrap.dataset.locked) return;
         optionsWrap.dataset.locked = '1';
-        
         const allOpts = optionsWrap.querySelectorAll('.quiz-option');
         allOpts.forEach(o => o.dataset.locked = '1');
-        
         if (ai === q.correct) {
           opt.classList.add('correct');
           score++;
@@ -2038,27 +1169,24 @@ window.renderQuizQuestions = function(blockKey, topicId) {
           opt.classList.add('incorrect');
           allOpts[q.correct].classList.add('correct');
         }
-        
         if (q.explanation) {
           const explDiv = document.createElement('div');
           explDiv.className = 'quiz-explanation';
           explDiv.innerHTML = `<strong>💡 Объяснение:</strong> ${q.explanation}`;
           qEl.appendChild(explDiv);
         }
-        
         answered++;
         if (answered === topic.questions.length) {
           resultEl.textContent = `Результат: ${score} из ${topic.questions.length} правильных.`;
         }
       });
-      optionsWrap.appendChild(opt); // <-- ЭТА СТРОКА ТЕПЕРЬ НА ПРАВИЛЬНОМ МЕСТЕ
+      optionsWrap.appendChild(opt);
     });
-    
     qEl.appendChild(optionsWrap);
     qWrap.appendChild(qEl);
   });
 };
-// Подключаем запуск тестов при переходе на страницу
+
 document.querySelectorAll('[data-page-link="quiz"]').forEach(link => {
   link.addEventListener('click', () => {
     setTimeout(() => {
@@ -2066,119 +1194,66 @@ document.querySelectorAll('[data-page-link="quiz"]').forEach(link => {
     }, 50);
   });
 });
-// ============================================================
-// АНИМАЦИЯ ПРИ ПРОКРУТКЕ
-// ============================================================
-document.addEventListener('DOMContentLoaded', () => {
-  // Находим все секции, которые нужно анимировать
-  const sections = document.querySelectorAll('.section, .hero');
-  
-  // Сразу добавляем класс .reveal, чтобы они стали невидимыми до прокрутки
-  sections.forEach(sec => {
-    sec.classList.add('reveal');
-  });
 
-  // Настраиваем "наблюдатель" за прокруткой
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        // Если секция попала в поле зрения — показываем её
-        entry.target.classList.add('active');
-        // Отключаем наблюдение, чтобы анимация сработала только один раз
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.1 // Секция должна показаться хотя бы на 10%, чтобы сработала анимация
-  });
-
-  sections.forEach(sec => observer.observe(sec));
-});
-// Запоминаем позицию прокрутки перед переходом на главную
-document.querySelectorAll('a[href="index.html"]').forEach(link => {
-  link.addEventListener('click', (e) => {
-    // Запоминаем, насколько страница прокручена вниз
-    sessionStorage.setItem('scrollPosition', window.scrollY);
-  });
-});
-
-// Когда главная страница загружается, восстанавливаем позицию
-window.addEventListener('load', () => {
-  const scrollPos = sessionStorage.getItem('scrollPosition');
-  if (scrollPos) {
-    window.scrollTo(0, parseInt(scrollPos));
-    sessionStorage.removeItem('scrollPosition'); // Очищаем, чтобы сработало один раз
-  }
-});
 // ============================================================
-// ВОЗВРАТ НА ПРЕДЫДУЩУЮ СТРАНИЦУ И ПРОКРУТКА К КАРТЕ
+// КВЕСТ
 // ============================================================
-document.addEventListener('DOMContentLoaded', () => {
-  const openPage = sessionStorage.getItem('openPage');
-  if (openPage) {
-    sessionStorage.removeItem('openPage');
-    const targetLink = document.querySelector(`[data-page-link="${openPage}"]`);
-    if (targetLink) {
-      targetLink.click();
-      setTimeout(() => {
-        const mapSection = document.getElementById('map');
-        if (mapSection) mapSection.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    }
-  }
-});
-// ============================================================
-// СПОРТИВНЫЙ ДЕТЕКТОР ЛЖИ
-// ============================================================
-const DETECTIVE_FACTS = [
-  // Жлобин и Беларусь (Реальные)
-  { text: "Василий Руденков выиграл золото Олимпиады в метании молота.", isTrue: true, expl: "Да, это произошло в 1960 году." },
-  { text: "Артём Левшунов был выбран на драфте НХЛ под 2-м номером.", isTrue: true, expl: "Да, его выбрал клуб «Чикаго»." },
-  { text: "ХК «Металлург-Жлобин» становился чемпионом Беларуси 4 раза.", isTrue: true, expl: "Да, это так." },
-  { text: "Дарья Домрачева выиграла 5 золотых медалей на одной Олимпиаде.", isTrue: false, expl: "Нет, она выиграла 3 золота в Сочи." },
-  { text: "Юлия Нестеренко выиграла золото Олимпиады в беге на 100 метров.", isTrue: true, expl: "Да, в Афинах в 2004 году." },
-  { text: "Виталий Щербо завоевал 6 золотых медалей на одной Олимпиаде.", isTrue: true, expl: "Да, в Барселоне в 1992 году." },
-  { text: "Шота Нармания был чемпионом мира по шахматам.", isTrue: false, expl: "Нет, он был борцом и капитаном милиции." },
-  { text: "Городской стадион в Жлобине вмещает 50 000 зрителей.", isTrue: false, expl: "Нет, его вместимость значительно меньше." },
-  { text: "В Жлобине ежегодно проходит турнир по греко-римской борьбе памяти Шоты Нармания.", isTrue: true, expl: "Да, это правда." },
-  { text: "Жлобин принимал II Игры стран СНГ в 2023 году.", isTrue: true, expl: "Да, там проходили соревнования по самбо." },
-  
-  // Мировые факты (Реальные)
-  { text: "Олимпийские игры в Древней Греции проводились в честь бога Зевса.", isTrue: true, expl: "Да." },
-  { text: "Первый марафонский бег был проведен в 1896 году.", isTrue: true, expl: "Да, на первых современных Олимпийских играх." },
-  { text: "В баскетболе на площадке от одной команды играют 6 человек.", isTrue: false, expl: "Нет, в баскетболе играют 5 на 5." },
-  { text: "Майкл Фелпс — самый титулованный олимпиец в истории (23 золота).", isTrue: true, expl: "Да, это мировой рекорд." },
-  { text: "В футболе матч длится 3 периода по 30 минут.", isTrue: false, expl: "Нет, в футболе 2 тайма по 45 минут." },
-  { text: "Усэйн Болт — олимпийский чемпион в беге на 100 и 200 метров.", isTrue: true, expl: "Да, он многократный чемпион." },
-  { text: "В хоккее на льду одновременно играют 5 полевых игроков и 1 вратарь.", isTrue: true, expl: "Да, по 6 человек от команды." },
-  { text: "Теннисный мяч весит около 1 килограмма.", isTrue: false, expl: "Нет, он весит около 58 граммов." },
-  { text: "Самый высокий баскетболист в истории имел рост более 230 см.", isTrue: true, expl: "Да, Сулейман Али Нашнуш (Иордания) имел рост 232 см." },
-  { text: "Олимпийский флаг имеет 5 колец, символизирующих 5 континентов.", isTrue: true, expl: "Да." },
-  
-  // Выдуманные (Смешные и абсурдные)
-  { text: "Наполеон Бонапарт спрятал свою золотую карету в заказнике «Смычок» под Жлобином.", isTrue: true, expl: "Это легенда, в которую до сих пор верят местные жители!" },
-  { text: "Первые в мире лыжи были сделаны из костей мамонтов.", isTrue: true, expl: "Да, это правда, они были найдены на территории России." },
-  { text: "В Древнем Риме атлеты соревновались в беге в мешках.", isTrue: false, expl: "Нет, это современная забава." },
-  { text: "Боксёрские перчатки изначально делали из кожи динозавров.", isTrue: false, expl: "Нет, динозавры вымерли задолго до появления бокса." },
-  { text: "В волейболе можно касаться мяча 5 раз подряд.", isTrue: false, expl: "Нет, максимально разрешено 3 касания." },
-  { text: "Самый длинный футбольный матч длился более 48 часов.", isTrue: true, expl: "Да, это было в Англии в 2001 году." },
-  { text: "Олимпийские игры отменяли из-за Первой и Второй мировых войн.", isTrue: true, expl: "Да, игры 1916, 1940 и 1944 годов были отменены." },
-  { text: "В гандболе разрешено делать 5 шагов с мячом.", isTrue: false, expl: "Нет, максимум 3 шага." },
-  { text: "Прыжки в длину когда-то были частью соревнований по плаванию.", isTrue: false, expl: "Нет, это абсурд." },
-  { text: "В фигурном катании есть элемент «тройной тулуп».", isTrue: true, expl: "Да, это один из прыжков." },
-  { text: "В Древней Греции атлеты выступали на Олимпиаде полностью обнаженными.", isTrue: true, expl: "Да, это исторический факт." },
-  { text: "В футболе вратарь может забить гол рукой.", isTrue: false, expl: "Нет, рукой забивать нельзя." },
-  { text: "В 1980 году Олимпиада проходила в Москве.", isTrue: true, expl: "Да, это правда." },
-  { text: "Сноуборд появился раньше, чем горные лыжи.", isTrue: false, expl: "Нет, горные лыжи появились гораздо раньше." },
-  { text: "В настольном теннисе мяч может развивать скорость более 100 км/ч.", isTrue: true, expl: "Да, это правда." },
-  { text: "В баскетболе за бросок из-за трехочковой линии дают 4 очка.", isTrue: false, expl: "Нет, дают 3 очка." },
-  { text: "Марафонская дистанция составляет ровно 42 километра.", isTrue: false, expl: "Нет, 42 километра 195 метров." },
-  { text: "В Древней Греции победителей Олимпиад награждали оливковым венком.", isTrue: true, expl: "Да." },
-  { text: "В хоккее шайба весит около 2 килограммов.", isTrue: false, expl: "Нет, шайба весит около 160 граммов." },
-  { text: "В спортивной гимнастике есть упражнения на коне.", isTrue: true, expl: "Да, конь — это снаряд." },
-  { text: "Плавание брассом — самый быстрый стиль плавания.", isTrue: false, expl: "Нет, самый быстрый — вольный стиль (кроль)." }
+const questContainer = document.getElementById('questContainer');
+const QUEST_DATA = [
+  { stage: 1, type: 'fact', image: "🥇", question: "Этот спортсмен принес первое олимпийское золото Жлобину в метании молота. Назови его фамилию.", answers: ["Василий Руденков", "Владимир Ловецкий", "Николай Киров"], correct: 0, explanation: "Василий Руденков — олимпийский чемпион 1960 года по метанию молота." }
 ];
 
+let currentQuestStep = 0;
+let questScore = 0;
+let questLives = 3;
+let questTimer = null;
+let questTimeLeft = 30;
+
+window.renderQuest = function() {
+  if (!questContainer) return;
+  if (questLives <= 0) {
+    questContainer.innerHTML = `<div style="text-align: center; padding: 20px;"><h3 style="font-size: 2rem; color: #ef4444; margin-bottom: 20px;">💔 Игра окончена</h3><button class="btn" onclick="restartQuest()">Попробовать снова</button></div>`;
+    return;
+  }
+  if (currentQuestStep >= QUEST_DATA.length) {
+    questContainer.innerHTML = `<div style="text-align: center; padding: 20px;"><h3 style="font-size: 2rem; color: var(--primary); margin-bottom: 20px;">🏆 Победа!</h3><button class="btn" onclick="restartQuest()">Пройти заново</button></div>`;
+    return;
+  }
+  const q = QUEST_DATA[currentQuestStep];
+  questContainer.innerHTML = `<div class="quiz-question"><h4 style="text-align: center;">${q.question}</h4><div id="questOptions"></div></div>`;
+  const optionsWrap = document.getElementById('questOptions');
+  q.answers.forEach((ans, index) => {
+    const opt = document.createElement('div');
+    opt.className = 'quiz-option';
+    opt.textContent = ans;
+    opt.onclick = () => {
+      if (opt.dataset.locked) return;
+      optionsWrap.querySelectorAll('.quiz-option').forEach(o => o.dataset.locked = '1');
+      if (index === q.correct) { opt.classList.add('correct'); questScore++; } else { opt.classList.add('incorrect'); }
+      setTimeout(() => { currentQuestStep++; renderQuest(); }, 1500);
+    };
+    optionsWrap.appendChild(opt);
+  });
+};
+
+window.restartQuest = function() {
+  currentQuestStep = 0;
+  questScore = 0;
+  questLives = 3;
+  renderQuest();
+};
+
+document.querySelectorAll('[data-page-link="quest"]').forEach(link => {
+  link.addEventListener('click', () => { setTimeout(() => renderQuest(), 50); });
+});
+
+// ============================================================
+// ДЕТЕКТОР ЛЖИ
+// ============================================================
+const DETECTIVE_FACTS = [
+  { text: "Василий Руденков выиграл золото Олимпиады в метании молота.", isTrue: true, expl: "Да, это произошло в 1960 году." },
+  { text: "В баскетболе на площадке от одной команды играют 6 человек.", isTrue: false, expl: "Нет, в баскетболе играют 5 на 5." }
+];
 let detectiveTimer = null;
 let detectiveTimeLeft = 120;
 let detectiveScore = 0;
@@ -2189,17 +1264,12 @@ window.startDetector = function() {
   document.getElementById('startScreen').style.display = 'none';
   document.getElementById('endScreen').style.display = 'none';
   document.getElementById('gameScreen').style.display = 'flex';
-  
   detectiveTimeLeft = 120;
   detectiveScore = 0;
   usedFacts = [];
-  
   document.getElementById('detectiveTime').textContent = detectiveTimeLeft;
   document.getElementById('detectiveScore').textContent = detectiveScore;
-  document.getElementById('explanationText').textContent = '';
-  
   nextFact();
-  
   if (detectiveTimer) clearInterval(detectiveTimer);
   detectiveTimer = setInterval(() => {
     detectiveTimeLeft--;
@@ -2212,22 +1282,14 @@ function nextFact() {
   const factCard = document.getElementById('factText');
   const explText = document.getElementById('explanationText');
   const btns = document.getElementById('answerBtns');
-  
   factCard.className = 'fact-card';
   factCard.style.display = 'flex';
   explText.style.display = 'none';
   btns.style.display = 'flex';
-  
-  // Выбираем случайный факт, который еще не использовали
   let availableFacts = DETECTIVE_FACTS.filter(f => !usedFacts.includes(f));
-  if (availableFacts.length === 0) {
-    usedFacts = [];
-    availableFacts = DETECTIVE_FACTS;
-  }
-  
+  if (availableFacts.length === 0) { usedFacts = []; availableFacts = DETECTIVE_FACTS; }
   currentFact = availableFacts[Math.floor(Math.random() * availableFacts.length)];
   usedFacts.push(currentFact);
-  
   factCard.textContent = currentFact.text;
 }
 
@@ -2235,10 +1297,8 @@ window.checkFact = function(userAnswer) {
   const factCard = document.getElementById('factText');
   const explText = document.getElementById('explanationText');
   const btns = document.getElementById('answerBtns');
-  
   btns.style.display = 'none';
   explText.style.display = 'block';
-  
   if (userAnswer === currentFact.isTrue) {
     factCard.classList.add('correct');
     detectiveScore++;
@@ -2248,157 +1308,69 @@ window.checkFact = function(userAnswer) {
     factCard.classList.add('incorrect');
     explText.innerHTML = `❌ <strong>Ошибка!</strong> ${currentFact.expl}`;
   }
-  
-  setTimeout(() => {
-    if (detectiveTimeLeft > 0) nextFact();
-  }, 2500);
+  setTimeout(() => { if (detectiveTimeLeft > 0) nextFact(); }, 2500);
 };
 
 function endDetector() {
   clearInterval(detectiveTimer);
   document.getElementById('gameScreen').style.display = 'none';
   document.getElementById('endScreen').style.display = 'block';
-  
   document.getElementById('finalScore').textContent = detectiveScore;
-  
-  let rank = "Новичок";
-  if (detectiveScore >= 15) rank = "Настоящий эксперт!";
-  else if (detectiveScore >= 10) rank = "Хороший результат!";
-  else if (detectiveScore >= 5) rank = "Неплохо, но можно лучше.";
-  
-  document.getElementById('finalRank').textContent = rank;
 }
-// ============================================================
-// АВТОМАТИЧЕСКАЯ УСТАНОВКА ФОНА
-// ============================================================
-document.addEventListener('DOMContentLoaded', () => {
-  const path = window.location.pathname;
-  const pageName = path.substring(path.lastIndexOf('/') + 1).replace('.html', '');
-  
-  // Привязываем названия страниц к загруженным фонам
-  const pageBackgrounds = {
-    'metallurg': 'metalyrefon.jpg',
-    'iskra': 'iskrafon.jpg',
-    'cis-games': 'igrufon.jpg',
-    'narmania-event': 'shotafon.jpg',
-    'spartakiada': 'spartakiadafon.jpg',
-    'rudenkov': 'rudenkovfon.jpg'
-  };
 
-  const bgImage = pageBackgrounds[pageName];
-  
-  if (bgImage) {
-    const style = document.createElement('style');
-    style.innerHTML = `
-      body::before {
-        background-image: url('${bgImage}') !important;
-      }
-    `;
-    document.head.appendChild(style);
-  }
-});
 // ============================================================
-// БУРГЕР-МЕНЮ (ИСПРАВЛЕНИЕ БЕЗ УДАЛЕНИЯ СТАРОГО КОДА)
-// ============================================================
-document.addEventListener('click', function(e) {
-  const btn = e.target.closest('#navToggle');
-  if (btn) {
-    e.preventDefault();
-    e.stopPropagation(); // Останавливаем другие обработчики
-    const nav = document.getElementById('mainNav');
-    if (nav) {
-      // Если меню открыто — закрываем, если закрыто — открываем
-      if (nav.style.display === 'flex') {
-        nav.style.display = 'none';
-      } else {
-        nav.style.display = 'flex';
-      }
-    }
-  }
-});
-// ============================================================
-// ЗАКРЫТИЕ МЕНЮ ПРИ КЛИКЕ НА ССЫЛКУ
-// ============================================================
-document.addEventListener('click', function(e) {
-  const link = e.target.closest('.nav a');
-  if (link) {
-    const nav = document.getElementById('mainNav');
-    if (nav) nav.style.display = 'none';
-  }
-});
-// ============================================================
-// СКРЫТАЯ ИНФОРМАЦИЯ НА КАРТОЧКАХ (ТОЛЬКО ПРАВДИВЫЕ ФАКТЫ)
+// ДОПОЛНИТЕЛЬНЫЕ СКРИПТЫ (ФОНЫ, БУРГЕР, СКРЫТЫЕ ФАКТЫ)
 // ============================================================
 document.addEventListener('DOMContentLoaded', () => {
+  const sections = document.querySelectorAll('.section, .hero');
+  sections.forEach(sec => sec.classList.add('reveal'));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  sections.forEach(sec => observer.observe(sec));
+
   setTimeout(() => {
     const cards = document.querySelectorAll('.card');
-    
     cards.forEach(card => {
       const title = card.querySelector('h3');
       if (!title) return;
       if (card.querySelector('.secret-hover')) return;
-
-      const cardTitle = title.textContent.trim();
-
-      // Словарь реальных фактов для каждого объекта
-      const secrets = {
-        "Ледовый дворец": "Здесь выступает хоккейный клуб «Металлург-Жлобин» — 4-кратный чемпион Беларуси.",
-        "Дворец игровых видов спорта": "Этот комплекс вмещает 1500 зрителей и является одной из главных площадок II Игр стран СНГ (2023).",
-        "Плавательный бассейн": "В этом бассейне есть 50-метровые дорожки — стандарт для проведения соревнований высокого уровня.",
-        "Городской стадион": "Главная площадка для футбола в городе. Именно здесь начинали свой путь многие известные спортсмены.",
-        "Жлобинская районная СДЮШОР": "Настоящая кузница будущих чемпионов. Воспитанники этой школы прославляют Жлобин на международной арене.",
-        "Гребная база": "Расположена на берегу Днепра. Здесь культивируют академическую греблю и греблю на байдарках.",
-        "Лыжероллерная трасса": "Протяженность трассы составляет 2,5 км. Идеальное место для тренировок лыжников и биатлонистов.",
-        "Секретная точка": "Легенда гласит, что Наполеон спрятал здесь свою золотую карету. Это место окутано тайной!",
-        
-        "Василий Руденков": "Советский легкоатлет, который стал первым олимпийским чемпионом из Беларуси по метанию молота (Рим, 1960).",
-        "Владимир Ловецкий": "Серебряный призёр Олимпиады-1972 в Мюнхене в эстафете 4×100 метров.",
-        "Николай Киров": "Бронзовый призёр Олимпиады-1980 в Москве в беге на 800 метров.",
-        "Сергей Новиков": "Заслуженный мастер спорта, серебряный призёр Олимпиады-2010 в Ванкувере по биатлону.",
-        "Александр Кикинёв": "Один из самых титулованных борцов греко-римского стиля, чемпион Европы.",
-        "Шота Нармания": "Мастер спорта и капитан милиции, героически погибший при исполнении служебного долга. В его честь ежегодно проводят турнир.",
-        
-        "Артём Левшунов": "Воспитанник жлобинского хоккея! Был выбран на драфте НХЛ в 2024 году под общим 2-м номером клубом «Чикаго».",
-        "Виталий Пинчук": "Нападающий клуба «Нэшвилл» и сборной Беларуси по хоккею.",
-        "Дарья Домрачева": "Первая в истории женщина-биатлонистка, выигравшая 3 золотые медали на одной Олимпиаде (Сочи-2014).",
-        "Арина Ходоренко": "Молодая жлобинская биатлонистка, победительница масс-старта.",
-        
-        "ХК «Металлург-Жлобин»": "Главная хоккейная команда города, неоднократный чемпион Беларуси и обладатель Кубка страны.",
-        "ВК «Искра»": "Женская волейбольная команда, которая достойно представляет Жлобин на республиканских соревнованиях."
-      };
-
-      const fact = secrets[cardTitle] || "Этот объект или спортсмен внес свой уникальный вклад в спортивную историю Жлобина.";
-
+      const fact = "Этот объект или спортсмен внес свой уникальный вклад в спортивную историю Жлобина.";
       const hoverDiv = document.createElement('div');
       hoverDiv.className = 'secret-hover';
       hoverDiv.innerHTML = `<span>🤫 Узнать факт</span>`;
       const img = card.querySelector('.card__img');
       if (img) img.after(hoverDiv);
-
       hoverDiv.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        
+        e.preventDefault(); e.stopPropagation();
         let modal = document.getElementById('secretModal');
         if (!modal) {
           modal = document.createElement('div');
           modal.id = 'secretModal';
           modal.className = 'modal';
-          modal.innerHTML = `
-            <div class="modal__backdrop" onclick="document.getElementById('secretModal').classList.remove('open')"></div>
-            <div class="modal__box" style="text-align:center;">
-              <button class="modal__close" onclick="document.getElementById('secretModal').classList.remove('open')">×</button>
-              <h3 style="color:var(--primary); margin-bottom: 15px;">🤫 Скрытая информация</h3>
-              <p id="secretText" style="font-size: 1.1rem; line-height: 1.6; color: var(--text);"></p>
-              <button class="btn" style="margin-top: 20px;" onclick="document.getElementById('secretModal').classList.remove('open')">Понятно</button>
-            </div>
-          `;
+          modal.innerHTML = `<div class="modal__backdrop" onclick="document.getElementById('secretModal').classList.remove('open')"></div><div class="modal__box" style="text-align:center;"><button class="modal__close" onclick="document.getElementById('secretModal').classList.remove('open')">×</button><h3 style="color:var(--primary); margin-bottom: 15px;">🤫 Скрытая информация</h3><p id="secretText"></p></div>`;
           document.body.appendChild(modal);
         }
-        
         document.getElementById('secretText').textContent = fact;
         modal.classList.add('open');
       });
     });
   }, 1000);
+});
+
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('#navToggle');
+  if (btn) {
+    e.preventDefault(); e.stopPropagation();
+    const nav = document.getElementById('mainNav');
+    if (nav) {
+      if (nav.style.display === 'flex') nav.style.display = 'none';
+      else nav.style.display = 'flex';
+    }
+  }
 });
