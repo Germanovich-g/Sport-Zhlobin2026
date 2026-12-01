@@ -1122,3 +1122,30 @@ body::before {
 .map-legend__item .pin-marker span {
   transform: rotate(45deg);
 }
+/* ============================================================
+   КЛАСТЕРИЗАЦИЯ МАРКЕРОВ
+   ============================================================ */
+.marker-cluster-small {
+  background-color: rgba(22, 184, 166, 0.6) !important;
+}
+.marker-cluster-small div {
+  background-color: rgba(22, 184, 166, 0.9) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+}
+.marker-cluster-medium {
+  background-color: rgba(255, 107, 53, 0.6) !important;
+}
+.marker-cluster-medium div {
+  background-color: rgba(255, 107, 53, 0.9) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+}
+.marker-cluster-large {
+  background-color: rgba(236, 72, 153, 0.6) !important;
+}
+.marker-cluster-large div {
+  background-color: rgba(236, 72, 153, 0.9) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+}
