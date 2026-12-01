@@ -93,18 +93,18 @@ const mapEl = document.getElementById('mapContainer');
 if (mapEl) {
   map = L.map('mapContainer', { center: [52.8928, 30.0272], zoom: 14, minZoom: 12, maxBounds: [ [52.8500, 29.9500], [52.9300, 30.1000] ] });
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 19 }).addTo(map);
-
+const markersCluster = L.markerClusterGroup();
   DATA.forEach(item => {
     const icon = L.divIcon({ className: '', html: `<div class="pin-marker pin-marker--${item.layer}"><span>${LAYER_EMOJI[item.layer]}</span></div>`, iconSize: [38, 38], iconAnchor: [19, 38], popupAnchor: [0, -38] });
     const linkHTML = (item.link && !item.hidden) ? `<a href="${item.link}" style="display:block; margin-top:10px; background:#f97316; color:#fff; text-align:center; padding:8px; border-radius:5px; text-decoration:none; font-weight:bold;">Читать биографию</a>` : '';
     const photoHTML = item.photo ? `<img src="${item.photo}" style="width:100%; border-radius:8px; margin-bottom:8px;" onerror="this.style.display='none'">` : '';
     const popupHTML = `<div style="min-width:200px;">${photoHTML}<strong>${item.title}</strong><br><small>${item.address}</small><p style="margin-top:5px; font-size:0.9rem;">${item.text}</p>${linkHTML}</div>`;
     const marker = L.marker([item.lat, item.lng], { icon }).bindPopup(popupHTML);
-    if (!item.hidden) marker.addTo(map);
+    if (!item.hidden) markersCluster.addLayer(marker);
     markerMap.set(item.id, { marker, data: item });
   });
 }
-
+map.addLayer(markersCluster);
 function applyFilters() {
   if (!map) return;
   let visible = 0;
@@ -114,10 +114,10 @@ function applyFilters() {
     const layerOk = currentLayer === 'all' || data.layer === currentLayer;
     const searchOk = !q || data.title.toLowerCase().includes(q) || data.text.toLowerCase().includes(q);
     if (layerOk && searchOk) {
-      if (!map.hasLayer(marker)) marker.addTo(map);
+      if (!markersCluster.hasLayer(marker)) markersCluster.addLayer(marker);
       visible++;
     } else {
-      if (map.hasLayer(marker)) map.removeLayer(marker);
+      if (markersCluster.hasLayer(marker)) markersCluster.removeLayer(marker);
     }
   });
   const hintEl = document.getElementById('resultHint');
