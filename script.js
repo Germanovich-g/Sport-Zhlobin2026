@@ -2676,54 +2676,44 @@ const QUIZ_DATA = {
   }
 };
 // ============================================================
-// КВЕСТ "СПОРТИВНЫЙ МАРШРУТ"
+// КВЕСТ "СПОРТИВНЫЙ МАРШРУТ" (15 ВОПРОСОВ)
 // ============================================================
 const questContainer = document.getElementById('questContainer');
 
 const QUEST_DATA = [
-  // ЭТАП 1: ЗНАМЕНИТЫЕ ИМЕНА (Факты)
+  // ЭТАП 1: ЗНАМЕНИТЫЕ ИМЕНА
   { 
-    stage: 1,
-    type: 'fact',
-    image: "🥇", 
+    stage: 1, type: 'fact', image: "🥇",
     question: "Этот спортсмен принес первое олимпийское золото Жлобину в метании молота. Назови его фамилию.", 
     answers: ["Василий Руденков", "Владимир Ловецкий", "Николай Киров"], 
     correct: 0,
     explanation: "Василий Руденков — олимпийский чемпион 1960 года по метанию молота."
   },
   { 
-    stage: 1,
-    type: 'fact',
-    image: "🤼", 
+    stage: 1, type: 'fact', image: "🤼",
     question: "Этого борца помнят не только как спортсмена, но и как капитана милиции. В его честь ежегодно проходит турнир.", 
     answers: ["Александр Кикинёв", "Шота Нармания", "Игорь Петренко"], 
     correct: 1,
     explanation: "Шота Нармания — мастер спорта и капитан милиции, погибший при исполнении."
   },
   { 
-    stage: 1,
-    type: 'fact',
-    image: "🏒", 
+    stage: 1, type: 'fact', image: "🏒",
     question: "Этот воспитанник жлобинской школы был выбран на драфте НХЛ под 2-м номером!", 
     answers: ["Виталий Пинчук", "Артём Левшунов", "Егор Бориков"], 
     correct: 1,
     explanation: "Артём Левшунов был выбран «Чикаго» под общим 2-м номером на драфте НХЛ."
   },
 
-  // ЭТАП 2: ТАЙНЫ АРЕН (Фото и логика)
+  // ЭТАП 2: ТАЙНЫ АРЕН
   { 
-    stage: 2,
-    type: 'fact',
-    image: "🏟️", 
+    stage: 2, type: 'fact', image: "🏟️",
     question: "На каком стадионе проходят главные футбольные матчи города?", 
     answers: ["Спартак", "Городской стадион", "Динамо"], 
     correct: 1,
     explanation: "Главная площадка для футбола в Жлобине — Городской стадион."
   },
   { 
-    stage: 2,
-    type: 'anagram',
-    image: "🔠", 
+    stage: 2, type: 'anagram', image: "🔠",
     question: "Собери из букв название арены, где тренируются хоккеисты «Металлурга»:", 
     anagram: "ЛЕДОВЫЙ ДВОРЕЦ",
     answers: ["ЛЕДОВЫЙ ДВОРЕЦ", "ДВОРЕЦ СПОРТА", "АРЕНА МЕТАЛЛУРГ"], 
@@ -2731,44 +2721,92 @@ const QUEST_DATA = [
     explanation: "ХК «Металлург-Жлобин» проводит домашние матчи в Ледовом дворце."
   },
   { 
-    stage: 2,
-    type: 'fact',
-    image: "🏊", 
+    stage: 2, type: 'fact', image: "🏊",
     question: "Какой объект имеет 50-метровые дорожки для плавания?", 
     answers: ["Аквапарк", "Плавательный бассейн", "Озеро"], 
     correct: 1,
     explanation: "В Жлобине есть современный плавательный бассейн с 50-метровыми дорожками."
   },
 
-  // ЭТАП 3: ДЕТЕКТИВ НА КАРТЕ (Смешанный)
+  // ЭТАП 3: ДЕТЕКТИВ НА КАРТЕ
   { 
-    stage: 3,
-    type: 'fact',
-    image: "🎉", 
+    stage: 3, type: 'fact', image: "🎉",
     question: "В каком году Жлобин принимал II Игры стран СНГ?", 
     answers: ["2021", "2023", "2025"], 
     correct: 1,
     explanation: "В 2023 году Жлобин стал одной из площадок II Игр стран СНГ (соревнования по самбо)."
   },
   { 
-    stage: 3,
-    type: 'fact',
-    image: "🏆", 
-    question: "Она выиграла 3 золотые медали на Олимпиаде в Сочи и стала Героем Беларуси.", 
-    answers: ["Юлия Нестеренко", "Дарья Домрачева", "Надежда Скардино"], 
-    correct: 1,
-    explanation: "Дарья Домрачева — первая в истории женщина-биатлонистка, выигравшая 3 золота на одной Олимпиаде."
+    stage: 3, type: 'fact', image: "🏆",
+    question: "Этот жлобинский биатлонист завоевал серебро Олимпиады-2010 в Ванкувере.", 
+    answers: ["Сергей Новиков", "Артём Левшунов", "Даниил Малышев"], 
+    correct: 0,
+    explanation: "Сергей Новиков — серебряный призёр Олимпиады 2010 года в биатлоне."
   },
+  { 
+    stage: 3, type: 'fact', image: "🤾",
+    question: "Какая женская волейбольная команда играет в Жлобине?", 
+    answers: ["«Искра»", "«Металлург»", "«Динамо»"], 
+    correct: 0,
+    explanation: "Женская волейбольная команда «Искра» базируется в Жлобине."
+  },
+
+  // ЭТАП 4: СПОРТИВНЫЕ СЕКРЕТЫ
+  { 
+    stage: 4, type: 'fact', image: "🏋️",
+    question: "Сколько мест вмещает Дворец игровых видов спорта в Жлобине?", 
+    answers: ["500", "1500", "5000"], 
+    correct: 1,
+    explanation: "Дворец игровых видов спорта рассчитан на 1500 мест."
+  },
+  { 
+    stage: 4, type: 'fact', image: "🎿",
+    question: "Сколько километров составляет лыжероллерная трасса в Жлобине?", 
+    answers: ["1 км", "2,5 км", "5 км"], 
+    correct: 1,
+    explanation: "Лыжероллерная трасса в Жлобине имеет протяжённость 2,5 км."
+  },
+  { 
+    stage: 4, type: 'fact', image: "🚣",
+    question: "Какой объект называется «Флотилия на Днепре»?", 
+    answers: ["Гребная база", "Лыжероллерная трасса", "Плавательный бассейн"], 
+    correct: 0,
+    explanation: "Гребная база на берегу Днепра — место для академической гребли и гребли на байдарках."
+  },
+
+  // ЭТАП 5: ФИНАЛЬНЫЙ РАУНД
+  { 
+    stage: 5, type: 'fact', image: "🧠",
+    question: "Какой вид спорта прославил Василия Руденкова?", 
+    answers: ["Метание молота", "Плавание", "Бокс"], 
+    correct: 0,
+    explanation: "Василий Руденков — олимпийский чемпион 1960 года по метанию молота."
+  },
+  { 
+    stage: 5, type: 'fact', image: "🎯",
+    question: "Где готовят будущих чемпионов в Жлобине?", 
+    answers: ["Школа №1", "СДЮШОР", "ДЮСШ"], 
+    correct: 1,
+    explanation: "Жлобинская районная СДЮШОР — кузница будущих чемпионов."
+  },
+  { 
+    stage: 5, type: 'fact', image: "🏅",
+    question: "Кто из белорусских гимнастов установил мировой рекорд — 6 золотых медалей на одной Олимпиаде?", 
+    answers: ["Виталий Щербо", "Александр Кикинёв", "Михаил Кривоносов"], 
+    correct: 0,
+    explanation: "Виталий Щербо выиграл 6 золотых медалей на Олимпиаде в Барселоне (1992)."
+  }
 ];
 
 let currentQuestStep = 0;
 let questScore = 0;
-let questLives = 3; // <--- ДОБАВЛЯЕМ ЖИЗНИ
+let questLives = 3;
+let questTimer = null;
+let questTimeLeft = 30;
 
 window.renderQuest = function() {
   if (!questContainer) return;
-  
-  // Если жизни закончились
+
   if (questLives <= 0) {
     questContainer.innerHTML = `
       <div style="text-align: center; padding: 20px;">
@@ -2780,20 +2818,16 @@ window.renderQuest = function() {
     return;
   }
 
-  // Если квест закончен
   if (currentQuestStep >= QUEST_DATA.length) {
     let title = "🏆 Победа!";
     let text = `Отличный результат! Ты набрал ${questScore} из ${QUEST_DATA.length} баллов!`;
     let showSecretBtn = false;
 
-    if (questScore >= 6) { 
+    if (questScore >= 12) {
       title = "🌟 Настоящий эксперт!";
       text = `Превосходно! ${questScore} из ${QUEST_DATA.length} баллов. Ты знаешь спорт Жлобина на отлично! Но самое интересное...`;
-      showSecretBtn = true; 
-      
-      if (typeof window.revealSecretMarker === 'function') {
-        window.revealSecretMarker();
-      }
+      showSecretBtn = true;
+      if (typeof window.revealSecretMarker === 'function') window.revealSecretMarker();
     }
 
     let secretButtonHTML = showSecretBtn 
@@ -2813,14 +2847,17 @@ window.renderQuest = function() {
 
   const q = QUEST_DATA[currentQuestStep];
   const currentStage = q.stage;
-  
-  // Отрисовка жизней и этапа
-  let stageName = currentStage === 1 ? "Знаменитые имена" : currentStage === 2 ? "Тайны арен" : "Детектив на карте";
+  let stageName = currentStage === 1 ? "Знаменитые имена" : currentStage === 2 ? "Тайны арен" : currentStage === 3 ? "Детектив на карте" : currentStage === 4 ? "Спортивные секреты" : "Финальный раунд";
   let hearts = '❤️'.repeat(questLives) + '🖤'.repeat(3 - questLives);
+
+  if (questTimer) clearInterval(questTimer);
+  questTimeLeft = 30;
+  document.getElementById('questTimerDisplay')?.remove();
 
   questContainer.innerHTML = `
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-weight: 800; color: var(--text-muted);">
       <div>Этап ${currentStage}: ${stageName}</div>
+      <div id="questTimerDisplay" style="font-size: 1.2rem; color: var(--primary);">⏱️ 30с</div>
       <div style="font-size: 1.2rem;">${hearts}</div>
     </div>
     <div style="text-align: center; margin-bottom: 20px; font-weight: 800; color: var(--text-muted);">
@@ -2829,12 +2866,32 @@ window.renderQuest = function() {
     <div class="quiz-question">
       <div style="font-size: 5rem; text-align: center; margin-bottom: 15px; line-height: 1;">${q.image}</div>
       <h4 style="text-align: center; font-size: 1.2rem; margin-bottom: 20px;">${q.question}</h4>
-      
       ${q.type === 'anagram' ? `<div style="text-align:center; font-size:1.5rem; letter-spacing: 5px; color: var(--primary); margin-bottom: 15px; font-weight: 900;">${q.anagram.split('').sort(() => 0.5 - Math.random()).join(' ')}</div>` : ''}
-      
       <div id="questOptions" style="margin-top: 10px;"></div>
     </div>
   `;
+
+  const timerEl = document.getElementById('questTimerDisplay');
+  questTimer = setInterval(() => {
+    questTimeLeft--;
+    if (timerEl) timerEl.textContent = `⏱️ ${questTimeLeft}с`;
+    if (questTimeLeft <= 0) {
+      clearInterval(questTimer);
+      const optionsWrap = document.getElementById('questOptions');
+      if (optionsWrap) {
+        optionsWrap.querySelectorAll('.quiz-option').forEach(o => o.dataset.locked = '1');
+        questLives--;
+        const explDiv = document.createElement('div');
+        explDiv.className = 'quiz-explanation';
+        explDiv.innerHTML = `<strong>⏰ Время вышло!</strong> Правильный ответ: ${q.answers[q.correct]}`;
+        optionsWrap.appendChild(explDiv);
+        setTimeout(() => {
+          currentQuestStep++;
+          renderQuest();
+        }, 2500);
+      }
+    }
+  }, 1000);
 
   const optionsWrap = document.getElementById('questOptions');
   q.answers.forEach((ans, index) => {
@@ -2843,6 +2900,7 @@ window.renderQuest = function() {
     opt.textContent = ans;
     opt.onclick = () => {
       if (opt.dataset.locked) return;
+      clearInterval(questTimer);
       const allOpts = optionsWrap.querySelectorAll('.quiz-option');
       allOpts.forEach(o => o.dataset.locked = '1');
 
@@ -2852,9 +2910,9 @@ window.renderQuest = function() {
       } else {
         opt.classList.add('incorrect');
         allOpts[q.correct].classList.add('correct');
-        questLives--; // <--- ЗАБИРАЕМ ЖИЗНЬ ЗА ОШИБКУ
+        questLives--;
       }
-            const explDiv = document.createElement('div');
+      const explDiv = document.createElement('div');
       explDiv.className = 'quiz-explanation';
       explDiv.innerHTML = `<strong>💡 Объяснение:</strong> ${q.explanation}`;
       optionsWrap.appendChild(explDiv);
@@ -2868,16 +2926,17 @@ window.renderQuest = function() {
 };
 
 window.restartQuest = function() {
+  if (questTimer) clearInterval(questTimer);
   currentQuestStep = 0;
   questScore = 0;
-  questLives = 3; // Сбрасываем жизни
+  questLives = 3;
   renderQuest();
 };
-// Запуск при переходе на страницу
+
 document.querySelectorAll('[data-page-link="quest"]').forEach(link => {
   link.addEventListener('click', () => {
     setTimeout(() => {
-      if (currentQuestStep >= QUEST_DATA.length) restartQuest(); 
+      if (currentQuestStep >= QUEST_DATA.length) restartQuest();
       else renderQuest();
     }, 50);
   });
