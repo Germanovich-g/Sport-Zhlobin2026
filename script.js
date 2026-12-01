@@ -2302,23 +2302,116 @@ window.renderMethodDetail = function(block, topicId) {
   if (!blockData) return;
   const topic = blockData.topics.find(t => t.id === topicId);
   if (!topic) return;
-  const tabs = ['Темы', 'Как выполнять', 'Подводящие упражнения', 'Типичные ошибки и исправления', 'Видео, картинки'];
-  const tabEmoji = { 'Темы': '📖', 'Как выполнять': '📝', 'Подводящие упражнения': '💪', 'Типичные ошибки и исправления': '⚠️', 'Видео, картинки': '🎬' };
+  const tabs = ['Темы', 'Как выполнять', 'Подводящие упражнения', 'Типичные ошибки и исправления', 'Методика и безопасность'];
+  const tabEmoji = { 'Темы': '📖', 'Как выполнять': '📝', 'Подводящие упражнения': '💪', 'Типичные ошибки и исправления': '⚠️', 'Методика и безопасность': '📚' };
   const contentMap = {};
   tabs.forEach(t => {
-    if (t === 'Видео, картинки') {
+        if (t === 'Методика и безопасность') {
       contentMap[t] = `
-        <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-top: 15px;">
-          <div style="text-align: center;">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://www.youtube.com/results?search_query=${encodeURIComponent(topic.title)}" alt="QR-код" style="border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-            <p style="font-size: 0.8rem; margin-top: 5px; font-weight: bold;">Видео-разбор</p>
+        <div style="display: flex; flex-direction: column; gap: 25px; margin-top: 10px;">
+          
+          <!-- Выбор класса -->
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 5px;">
+            <button class="chip is-active" onclick="switchMethodClass(this, '5')">5 класс</button>
+            <button class="chip" onclick="switchMethodClass(this, '6-9')">6–9 классы</button>
+            <button class="chip" onclick="switchMethodClass(this, '10-11')">10–11 классы</button>
           </div>
-          <div>
-            <h4 style="margin-bottom: 10px;">📱 Наведи камеру телефона:</h4>
-            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">Откроется подборка видео-уроков по теме «${topic.title}» на YouTube, которые можно показать классу.</p>
+
+          <!-- Контент для 5 класса -->
+          <div class="method-class-content" id="class-5" style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="background: var(--bg-alt); padding: 25px; border-radius: 16px; border-left: 5px solid var(--primary);">
+              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">📋 Карточка урока (5 класс)</h4>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Цель:</strong> Формирование физической культуры личности и оздоровление учащихся средствами физической культуры с учетом их возрастных особенностей.</p>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Обучающая задача:</strong> Формирование жизненно важных двигательных умений и навыков, способов деятельности, составляющих содержание изучаемых видов спорта.</p>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Воспитательная задача:</strong> Воспитание отношения к собственному здоровью и здоровью окружающих как к ценности.</p>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Оздоровительная задача:</strong> Формирование и привитие навыков здорового, физически активного образа жизни; профилактика стрессовых состояний и заболеваний средствами физической культуры.</p>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Особенности 5 класса:</strong> В 2025/2026 учебном году в V–IX классах введена новая учебная программа (Постановление Минобразования № 137 от 01.08.2025), где усилено внимание к развитию физических качеств.</p>
+            </div>
+            <div style="background: #fff3e0; padding: 25px; border-radius: 16px; border-left: 5px solid #ff9800;">
+              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">🛡️ Техника безопасности (5 класс)</h4>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Требование программы:</strong> Формирование навыков безопасного поведения во время организованных и самостоятельных игр, занятий физической культурой и спортом.</p>
+              <ul style="padding-left: 20px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                <li>Перед выполнением упражнения убедитесь в исправности инвентаря (маты, снаряды, мячи).</li>
+                <li>Соблюдайте дистанцию при выполнении беговых и прыжковых упражнений.</li>
+                <li>При выполнении сложнокоординационных элементов страховка учителя обязательна.</li>
+                <li>При ухудшении самочувствия немедленно сообщите учителю.</li>
+                <li>На занятиях по лыжной подготовке исключите метание с разбега.</li>
+              </ul>
+            </div>
+            <div style="background: #e6fffa; padding: 25px; border-radius: 16px; border-left: 5px solid var(--accent);">
+              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">📚 Методическая база (5 класс)</h4>
+              <p style="margin-bottom: 15px; font-size: 0.95rem; line-height: 1.6;">Данная тема реализуется в соответствии с учебной программой по учебному предмету «Физическая культура и здоровье» для V класса, утвержденной Министерством образования Республики Беларусь.</p>
+              <a href="https://adu.by/images/2025/07/fiz-ra-5-klass.pdf" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none;">
+                📖 Скачать программу для 5 класса (Аду.бай)
+              </a>
+            </div>
           </div>
+
+          <!-- Контент для 6-9 классов -->
+          <div class="method-class-content" id="class-6-9" style="display: none; flex-direction: column; gap: 20px;">
+            <div style="background: var(--bg-alt); padding: 25px; border-radius: 16px; border-left: 5px solid var(--primary);">
+              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">📋 Карточка урока (6–9 классы)</h4>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Цель:</strong> Формирование физической культуры личности и оздоровление учащихся средствами физической культуры с учетом их возрастных особенностей.</p>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Обучающая задача:</strong> Формирование жизненно важных двигательных умений и навыков, способов деятельности, составляющих содержание изучаемых видов спорта.</p>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Воспитательная задача:</strong> Воспитание отношения к собственному здоровью и здоровью окружающих как к ценности.</p>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Развивающая задача:</strong> Развитие двигательных способностей, координации движений и физических качеств.</p>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Особенности 6–9 классов:</strong> В 2025/2026 учебном году в программу V–IX классов (Постановление Минобразования № 137 от 01.08.2025) добавлены новые общеразвивающие упражнения, направленные на развитие физических качеств.</p>
+            </div>
+            <div style="background: #fff3e0; padding: 25px; border-radius: 16px; border-left: 5px solid #ff9800;">
+              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">🛡️ Техника безопасности (6–9 классы)</h4>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Требование программы:</strong> Формирование навыков безопасного поведения во время организованных и самостоятельных игр, занятий физической культурой и спортом, физкультурно-оздоровительных и спортивно-массовых мероприятий.</p>
+              <ul style="padding-left: 20px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                <li>Перед выполнением упражнения убедитесь в исправности инвентаря.</li>
+                <li>Соблюдайте дистанцию при выполнении беговых и прыжковых упражнений.</li>
+                <li>При выполнении сложнокоординационных элементов страховка учителя обязательна.</li>
+                <li>При ухудшении самочувствия немедленно сообщите учителю.</li>
+                <li>При занятиях на лыжах исключается метание с разбега.</li>
+                <li>При выполнении упражнений с отягощениями (набивные мячи) следите за правильной техникой.</li>
+              </ul>
+            </div>
+            <div style="background: #e6fffa; padding: 25px; border-radius: 16px; border-left: 5px solid var(--accent);">
+              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">📚 Методическая база (6–9 классы)</h4>
+              <p style="margin-bottom: 15px; font-size: 0.95rem; line-height: 1.6;">Данная тема реализуется в соответствии с учебной программой по учебному предмету «Физическая культура и здоровье» для VI–IX классов, утвержденной Министерством образования Республики Беларусь.</p>
+              <a href="https://adu.by/images/2025/07/fiz-ra-6-9-klassy.pdf" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none;">
+                📖 Скачать программу для 6–9 классов (Аду.бай)
+              </a>
+            </div>
+          </div>
+
+          <!-- Контент для 10-11 классов -->
+          <div class="method-class-content" id="class-10-11" style="display: none; flex-direction: column; gap: 20px;">
+            <div style="background: var(--bg-alt); padding: 25px; border-radius: 16px; border-left: 5px solid var(--primary);">
+              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">📋 Карточка урока (10–11 классы)</h4>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Цель:</strong> Формирование физической культуры личности и оздоровление учащихся средствами физической культуры с учетом их возрастных особенностей.</p>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Обучающая задача:</strong> Формирование жизненно важных двигательных умений и навыков, способов деятельности, составляющих содержание изучаемых видов спорта.</p>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Воспитательная задача:</strong> Воспитание отношения к собственному здоровью и здоровью окружающих как к ценности.</p>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Развивающая задача:</strong> Развитие двигательных способностей, координации движений и физических качеств.</p>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Особенности 10–11 классов:</strong> Программа для X–XI классов ориентирована на углубление знаний и совершенствование двигательных навыков, а также на подготовку к самостоятельным занятиям физической культурой.</p>
+            </div>
+            <div style="background: #fff3e0; padding: 25px; border-radius: 16px; border-left: 5px solid #ff9800;">
+              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">🛡️ Техника безопасности (10–11 классы)</h4>
+              <p style="margin-bottom: 10px; line-height: 1.6;"><strong>Требование программы:</strong> Формирование навыков безопасного поведения во время организованных и самостоятельных игр, занятий физической культурой и спортом.</p>
+              <ul style="padding-left: 20px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                <li>Перед выполнением упражнения убедитесь в исправности инвентаря.</li>
+                <li>Соблюдайте дистанцию при выполнении беговых и прыжковых упражнений.</li>
+                <li>При выполнении сложнокоординационных элементов страховка учителя обязательна.</li>
+                <li>При ухудшении самочувствия немедленно сообщите учителю.</li>
+                <li>При занятиях на лыжах исключается метание с разбега.</li>
+                <li>При выполнении упражнений с отягощениями следите за правильной техникой.</li>
+              </ul>
+            </div>
+            <div style="background: #e6fffa; padding: 25px; border-radius: 16px; border-left: 5px solid var(--accent);">
+              <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">📚 Методическая база (10–11 классы)</h4>
+              <p style="margin-bottom: 15px; font-size: 0.95rem; line-height: 1.6;">Данная тема реализуется в соответствии с учебной программой по учебному предмету «Физическая культура и здоровье» для X–XI классов, утвержденной Министерством образования Республики Беларусь.</p>
+              <a href="https://adu.by/images/2025/07/fiz-ra-10-11-klassy.pdf" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none;">
+                📖 Скачать программу для 10–11 классов (Аду.бай)
+              </a>
+            </div>
+          </div>
+
         </div>
       `;
+    } else {
     } else {
       contentMap[t] = topic.content[t] || '<p>Информация скоро появится.</p>';
     }
@@ -2345,6 +2438,19 @@ window.renderMethodDetail = function(block, topicId) {
   });
 };
 
+window.switchMethodClass = function(btn, className) {
+  // Убираем активный класс со всех кнопок
+  document.querySelectorAll('.method-tabs .chip').forEach(c => c.classList.remove('is-active'));
+  // Делаем нажатую кнопку активной
+  btn.classList.add('is-active');
+  
+  // Скрываем все блоки с контентом классов
+  document.querySelectorAll('.method-class-content').forEach(el => el.style.display = 'none');
+  
+  // Показываем нужный блок
+  const target = document.getElementById('class-' + className);
+  if (target) target.style.display = 'flex';
+};
 if (methodFilters) {
   methodFilters.addEventListener('click', (e) => {
     if (e.target.classList.contains('chip')) {
