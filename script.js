@@ -2412,7 +2412,6 @@ window.renderMethodDetail = function(block, topicId) {
         </div>
       `;
     } else {
-    } else {
       contentMap[t] = topic.content[t] || '<p>Информация скоро появится.</p>';
     }
   });;
