@@ -1162,3 +1162,17 @@ body::before {
   border-radius: 10px;
   background: rgba(255, 107, 53, 0.2);
 }
+/* Красивые подсказки (тултипы) для маркеров карты */
+.leaflet-tooltip.custom-tooltip {
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  box-shadow: 0 4px 10px rgba(255, 107, 53, 0.3);
+}
+.leaflet-tooltip-top.custom-tooltip::before {
+  border-top-color: var(--primary);
+}
