@@ -112,7 +112,7 @@ function applyFilters() {
   markerMap.forEach(({ marker, data }) => {
     if (data.hidden && !window.isSecretUnlocked) return;
     const layerOk = currentLayer === 'all' || data.layer === currentLayer;
-    const searchOk = !q || data.title.toLowerCase().includes(q) || data.text.toLowerCase().includes(q);
+    const searchOk = !q || data.title.toLowerCase().includes(q) || data.text.toLowerCase().includes(q) || (data.address && data.address.toLowerCase().includes(q));
     if (layerOk && searchOk) {
       if (!map.hasLayer(marker)) marker.addTo(map);
       visible++;
