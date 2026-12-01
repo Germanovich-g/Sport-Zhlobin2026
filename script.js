@@ -100,7 +100,7 @@ if (mapEl) {
     const photoHTML = item.photo ? `<img src="${item.photo}" style="width:100%; border-radius:8px; margin-bottom:8px;" onerror="this.style.display='none'">` : '';
     const popupHTML = `<div style="min-width:200px;">${photoHTML}<strong>${item.title}</strong><br><small>${item.address}</small><p style="margin-top:5px; font-size:0.9rem;">${item.text}</p>${linkHTML}</div>`;
     const marker = L.marker([item.lat, item.lng], { icon }).bindPopup(popupHTML);
-    if (!item.hidden) marker.addTo(map);
+    marker.bindTooltip(item.title, { direction: 'top', offset: [0, -38], className: 'custom-tooltip' });    if (!item.hidden) marker.addTo(map);
     markerMap.set(item.id, { marker, data: item });
   });
 }
@@ -126,6 +126,21 @@ function applyFilters() {
     hintEl.innerHTML = `Показано точек: <strong>${visible}</strong> из ${total}`;
   }
   renderAllCards();
+    
+  // --- Умный зум ---
+  const visibleMarkers = [];
+  markerMap.forEach(({ marker, data }) => {
+    if (data.hidden && !window.isSecretUnlocked) return;
+    const layerOk = currentLayer === 'all' || data.layer === currentLayer;
+    const searchOk = !q || data.title.toLowerCase().includes(q) || data.text.toLowerCase().includes(q) || (data.address && data.address.toLowerCase().includes(q));
+    if (layerOk && searchOk) {
+      visibleMarkers.push([data.lat, data.lng]);
+    }
+  });
+
+  if (visibleMarkers.length > 0 && map) {
+    map.fitBounds(L.latLngBounds(visibleMarkers), { padding: [50, 50], maxZoom: 15 });
+  }
 }
 
 function revealSecretMarker() {
