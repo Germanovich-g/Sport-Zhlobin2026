@@ -1551,9 +1551,6 @@ window.renderMethodDetail = function(block, topicId) {
     if (t === 'Методика и безопасность') {
       // Определяем вид спорта для методички по ID темы
       let methodKey = topicId; 
-      if (block === 'athletics') methodKey = 'ath';
-      if (block === 'football' || block === 'games' || block === 'basket' || block === 'handball') methodKey = 'games';
-      if (block === 'ski') methodKey = 'ski';
       
       const methodData = METHODOLOGY_DATA[methodKey];
       
@@ -1581,7 +1578,7 @@ window.renderMethodDetail = function(block, topicId) {
                 <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem;">📚 Методическая база (5 класс)</h4>
                 ${methodData['5'].limit}
                 <p style="margin-top: 15px;">Данная тема реализуется в соответствии с учебной программой по учебному предмету «Физическая культура и здоровье» для V класса.</p>
-                <a href="docs:Uch-prog-Fiz-ra-5-klass-rus-2026.docx" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none; margin-top: 10px;">
+                <a href="Uch-prog-Fiz-ra-5-klass-rus-2026.docx" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none; margin-top: 10px;">
                   📖 Скачать программу для 5 класса
                 </a>
               </div>
@@ -1601,7 +1598,7 @@ window.renderMethodDetail = function(block, topicId) {
                 <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem;">📚 Методическая база (6–9 классы)</h4>
                 ${methodData['6-9'].limit}
                 <p style="margin-top: 15px;">Данная тема реализуется в соответствии с учебной программой по учебному предмету «Физическая культура и здоровье» для VI–IX классов.</p>
-                <a href="docs:up-fiz-kultura-6-9kl.pdf" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none; margin-top: 10px;">
+                <a href="up-fiz-kultura-6-9kl.pdf" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none; margin-top: 10px;">
                   📖 Скачать программу для 6–9 классов
                 </a>
               </div>
@@ -1621,7 +1618,7 @@ window.renderMethodDetail = function(block, topicId) {
                 <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem;">📚 Методическая база (10–11 классы)</h4>
                 ${methodData['10-11'].limit}
                 <p style="margin-top: 15px;">Данная тема реализуется в соответствии с учебной программой по учебному предмету «Физическая культура и здоровье» для X–XI классов.</p>
-                <a href="docs:up-fizkult-10-11kl-baz-rus.pdf" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none; margin-top: 10px;">
+                <a href="up-fizkult-10-11kl-baz-rus.pdf" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none; margin-top: 10px;">
                   📖 Скачать программу для 10–11 классов
                 </a>
               </div>
