@@ -1188,7 +1188,7 @@ window.renderMethodDetail = function(block, topicId) {
             <div style="background: #e6fffa; padding: 25px; border-radius: 16px; border-left: 5px solid var(--accent);">
               <h4 style="color: var(--text); margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">📚 Методическая база (6–9 классы)</h4>
               <p style="margin-bottom: 15px; font-size: 0.95rem; line-height: 1.6;">Данная тема реализуется в соответствии с учебной программой по учебному предмету «Физическая культура и здоровье» для VI–IX классов, утвержденной Министерством образования Республики Беларусь.</p>
-              <a href="https://adu.by/images/2025/07/fiz-ra-6-9-klassy.pdf" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none;">
+             <a href="https://adu.by/images/2025/07/fiz-ra-6-9-klassy.pdf" target="_blank" rel="noopener" class="btn" style="display: inline-block; padding: 12px 24px; font-size: 0.95rem; text-decoration: none;">
                 📖 Скачать программу для 6–9 классов (Аду.бай)
               </a>
             </div>
