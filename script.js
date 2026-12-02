@@ -3466,10 +3466,21 @@ window.renderQuizQuestions = function(blockKey, topicId) {
     
     const optionsWrap = document.createElement('div');
     
-    q.a.forEach((ans, ai) => {
+    // --- ЛОГИКА ПЕРЕМЕШИВАНИЯ ---
+    // Создаем массив объектов { text: "ответ", isCorrect: true/false }
+    let answers = q.a.map((text, index) => ({ text, isCorrect: index === q.correct }));
+    
+    // Перемешиваем массив (алгоритм Фишера-Йетса)
+    for (let i = answers.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [answers[i], answers[j]] = [answers[j], answers[i]];
+    }
+    
+    // Выводим перемешанные варианты
+    answers.forEach((ansObj) => {
       const opt = document.createElement('div');
       opt.className = 'quiz-option';
-      opt.textContent = ans;
+      opt.textContent = ansObj.text;
       
       opt.addEventListener('click', () => {
         if (optionsWrap.dataset.locked) return;
@@ -3478,12 +3489,15 @@ window.renderQuizQuestions = function(blockKey, topicId) {
         const allOpts = optionsWrap.querySelectorAll('.quiz-option');
         allOpts.forEach(o => o.dataset.locked = '1');
         
-        if (ai === q.correct) {
+        if (ansObj.isCorrect) {
           opt.classList.add('correct');
           score++;
         } else {
           opt.classList.add('incorrect');
-          allOpts[q.correct].classList.add('correct');
+          // Находим правильный ответ и подсвечиваем его
+          allOpts.forEach((o, idx) => {
+            if (answers[idx].isCorrect) o.classList.add('correct');
+          });
         }
         
         if (q.explanation) {
@@ -3498,7 +3512,7 @@ window.renderQuizQuestions = function(blockKey, topicId) {
           resultEl.textContent = `Результат: ${score} из ${topic.questions.length} правильных.`;
         }
       });
-      optionsWrap.appendChild(opt); // <-- ЭТА СТРОКА ТЕПЕРЬ НА ПРАВИЛЬНОМ МЕСТЕ
+      optionsWrap.appendChild(opt);
     });
     
     qEl.appendChild(optionsWrap);
