@@ -3747,14 +3747,78 @@ function endDetector() {
   document.getElementById('gameScreen').style.display = 'none';
   document.getElementById('endScreen').style.display = 'block';
   
-  document.getElementById('finalScore').textContent = detectiveScore;
+  const score = detectiveScore;
+  document.getElementById('finalScore').textContent = score;
   
   let rank = "Новичок";
-  if (detectiveScore >= 15) rank = "Настоящий эксперт!";
-  else if (detectiveScore >= 10) rank = "Хороший результат!";
-  else if (detectiveScore >= 5) rank = "Неплохо, но можно лучше.";
+  let rankEmoji = "🥉";
+  let rankColor = "#b45309";
+  let isWin = false;
+
+  if (score >= 15) {
+    rank = "Настоящий эксперт!";
+    rankEmoji = "🏆";
+    rankColor = "#fbbf24";
+    isWin = true;
+  } else if (score >= 10) {
+    rank = "Хороший результат!";
+    rankEmoji = "🥇";
+    rankColor = "#fbbf24";
+    isWin = true;
+  } else if (score >= 5) {
+    rank = "Неплохо, но можно лучше.";
+    rankEmoji = "🥈";
+    rankColor = "#94a3b8";
+  }
+
+  const rankEl = document.getElementById('finalRank');
   
-  document.getElementById('finalRank').textContent = rank;
+  rankEl.innerHTML = `
+    <div style="margin-top: 20px; padding: 30px; background: var(--bg-alt); border-radius: 20px; border: 3px dashed ${rankColor}; text-align: center;">
+      <div style="font-size: 4rem; margin-bottom: 15px;">${rankEmoji}</div>
+      <h2 style="color: ${rankColor}; margin-bottom: 10px; font-size: 1.8rem;">${rank}</h2>
+      <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 0;">Вы ответили правильно на ${score} фактов.</p>
+    </div>
+  `;
+
+  if (isWin) {
+    launchConfetti();
+  }
+}
+
+// Функция для запуска салюта
+function launchConfetti() {
+  const container = document.getElementById('confetti-container');
+  if (!container) return;
+  
+  const colors = ['#fbbf24', '#f87171', '#34d399', '#60a5fa', '#a78bfa', '#fbcfe8'];
+  
+  for (let i = 0; i < 100; i++) {
+    const confetti = document.createElement('div');
+    confetti.style.position = 'absolute';
+    confetti.style.width = Math.random() * 10 + 5 + 'px';
+    confetti.style.height = Math.random() * 10 + 5 + 'px';
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.top = '-20px';
+    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+    
+    const duration = Math.random() * 3 + 2;
+    const delay = Math.random() * 2;
+    
+    confetti.animate([
+      { transform: `translate3d(0,0,0) rotate(0deg)`, opacity: 1 },
+      { transform: `translate3d(${Math.random() * 200 - 100}px, 100vh, 0) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+    ], {
+      duration: duration * 1000,
+      delay: delay * 1000,
+      easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      fill: 'forwards'
+    });
+    
+    container.appendChild(confetti);
+    setTimeout(() => confetti.remove(), (duration + delay) * 1000);
+  }
 }
 // ============================================================
 // АВТОМАТИЧЕСКАЯ УСТАНОВКА ФОНА
