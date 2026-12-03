@@ -2798,7 +2798,7 @@ const QUIZ_DATA = {
           { q: "Сколько медалей выиграла сборная СССР на Олимпиаде в Сеуле (1988)?", a: ["55", "132", "80"], correct: 0, explanation: "СССР завоевал 55 медалей в Сеуле." },
           { q: "В каком году состоялся дебют белорусов на Олимпиаде в составе СССР?", a: ["1952", "1956", "1960"], correct: 0, explanation: "Дебют состоялся в Хельсинки в 1952 году." },
           { q: "Какой город принимал Олимпиаду, где Кривоносов завоевал серебро?", a: ["Мельбурн", "Рим", "Токио"], correct: 0, explanation: "Это была Олимпиада в Мельбурне (1956)." },
-          { q: "Сколько золотых медалей завоевал Щербо в Сеуле (1988)?", a: ["1", "2", "3"], correct: 0, explanation: "В Сеуле Щербо выиграл 2 золотые медали." },
+          { q: "Сколько золотых медалей завоевал Щербо в Сеуле (1988)?", a: ["1", "2", "3"], correct: 1, explanation: "В Сеуле Щербо выиграл 2 золотые медали." },
           { q: "Какой вид спорта принес первую олимпийскую медаль Беларуси?", a: ["Легкая атлетика", "Гимнастика", "Плавание"], correct: 0, explanation: "Первая медаль была в метании молота (легкая атлетика)." },
           { q: "Сколько раз сборная СССР была первой в общекомандном зачете?", a: ["6", "8", "10"], correct: 0, explanation: "СССР был первым 6 раз." },
           { q: "Кто из белорусских гимнастов стал олимпийским чемпионом в 1988 году?", a: ["Виталий Щербо", "Александр Кикинёв", "Михаил Кривоносов"], correct: 0, explanation: "Виталий Щербо выиграл золото в Сеуле." },
@@ -3507,11 +3507,43 @@ window.renderQuizQuestions = function(blockKey, topicId) {
           qEl.appendChild(explDiv);
         }
         
-        answered++;
-        if (answered === topic.questions.length) {
-          resultEl.textContent = `Результат: ${score} из ${topic.questions.length} правильных.`;
-        }
-      });
+                 answered++;
+          if (answered === topic.questions.length) {
+            // Логика подсчета ранга
+            let rankTitle = "";
+            let rankColor = "";
+            let rankEmoji = "";
+
+            if (score === topic.questions.length) {
+              rankTitle = "Настоящий олимпиец!";
+              rankColor = "#fbbf24"; // Золотой
+              rankEmoji = "🏆";
+            } else if (score >= topic.questions.length * 0.8) {
+              rankTitle = "Отличный результат!";
+              rankColor = "#fbbf24"; // Золотой
+              rankEmoji = "🥇";
+            } else if (score >= topic.questions.length * 0.5) {
+              rankTitle = "Хорошо, но есть куда расти.";
+              rankColor = "#94a3b8"; // Серебряный
+              rankEmoji = "🥈";
+            } else {
+              rankTitle = "Стоит повторить теорию.";
+              rankColor = "#b45309"; // Бронзовый
+              rankEmoji = "🥉";
+            }
+
+            // Выводим красивый финал
+            resultEl.innerHTML = `
+              <div style="margin-top: 30px; padding: 20px; background: var(--bg-alt); border-radius: 16px; border: 2px dashed ${rankColor}; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 10px;">${rankEmoji}</div>
+                <h3 style="color: ${rankColor}; margin-bottom: 10px; font-size: 1.5rem;">${rankTitle}</h3>
+                <p style="font-size: 1.2rem; font-weight: bold; color: var(--text);">Результат: ${score} из ${topic.questions.length}</p>
+                <button class="btn" style="margin-top: 20px; background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer;" onclick="renderQuizQuestions('${blockKey}', '${topicId}')">
+                  🔄 Пройти еще раз
+                </button>
+              </div>
+            `;
+          }
       optionsWrap.appendChild(opt);
     });
     
