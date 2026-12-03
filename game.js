@@ -224,88 +224,84 @@ function finishLevel() {
     document.querySelector('.case-container').style.display = 'none';
     
     let rankTitle = "";
-    let rankColor = "";
-    let rankBorder = "";
-    let rankText = "";
-    let showArtifact = false;
-    let sealColor = "#94a3b8";
+    let rankDesc = "";
+    let isWin = false;
 
     if (totalMistakes === 0) {
-      rankTitle = "🏆 Настоящий детектив";
-      rankColor = "#b45309";
-      rankBorder = "12px solid #fbbf24";
-      rankText = "Вы прошли все испытания без единой ошибки! Золотая Бутса ваша. Вы — легенда спортивных расследований Жлобина!";
-      showArtifact = true;
-      sealColor = "#fbbf24";
+      rankTitle = "Настоящий детектив";
+      rankDesc = "за безупречное раскрытие всех спортивных тайн Жлобина без единой ошибки!";
+      isWin = true;
     } else if (totalMistakes <= 2) {
-      rankTitle = "🥈 Опытный сыщик";
-      rankColor = "#475569";
-      rankBorder = "12px solid #94a3b8";
-      rankText = "Отличная работа! Вы раскрыли все дела, допустив минимум ошибок. Артефакт открыт, но до идеала не хватило чуть-чуть.";
-      showArtifact = true;
-      sealColor = "#94a3b8";
+      rankTitle = "Опытный сыщик";
+      rankDesc = "за успешное раскрытие дел Жлобина с минимальным количеством ошибок!";
+      isWin = true;
     } else {
-      rankTitle = "🥉 Юный стажёр";
-      rankColor = "#92400e";
-      rankBorder = "12px solid #b45309";
-      rankText = "Вы справились с делами, но допустили слишком много ошибок. Сейф с артефактом остался закрыт. Повторите теорию и попробуйте снова!";
-      showArtifact = false;
-      sealColor = "#b45309";
+      rankTitle = "Юный стажёр";
+      rankDesc = "за старание и участие в расследовании. Повторите теорию и попробуйте снова!";
     }
 
     const diplomaContainer = document.createElement('div');
     diplomaContainer.id = 'diploma-container';
+    
+    // Стили для золотого диплома
     diplomaContainer.style.cssText = `
-      text-align: center; padding: 60px 40px; 
-      background: #fffbf0; 
-      background-image: radial-gradient(#f0e6d2 1px, transparent 1px);
-      background-size: 20px 20px;
-      border-radius: 4px; 
-      box-shadow: 0 15px 50px rgba(0,0,0,0.3), inset 0 0 40px rgba(0,0,0,0.05); 
-      border: ${rankBorder}; 
+      text-align: center; padding: 40px; 
+      background: linear-gradient(135deg, #3a0000 0%, #5c0000 50%, #2a0000 100%);
+      border: 15px solid #d4af37;
+      border-radius: 10px;
+      box-shadow: 0 0 0 5px #5c0000, 0 20px 50px rgba(0,0,0,0.5);
       max-width: 650px; margin: 0 auto; position: relative; 
-      animation: fadeIn 0.8s ease;
       font-family: 'Times New Roman', serif;
+      color: #fdf5e6;
     `;
     
     diplomaContainer.innerHTML = `
-      <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 120px; height: 40px; background: ${rankColor}; border-radius: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; font-family: 'Montserrat', sans-serif; letter-spacing: 2px;">ДИПЛОМ</div>
-      
-      <h1 style="color: ${rankColor}; font-size: 3rem; margin: 30px 0 10px 0; font-weight: 900; text-transform: uppercase; letter-spacing: 4px; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">${rankTitle.split(' ')[0]}</h1>
-      <h2 style="color: #14213d; font-size: 1.8rem; margin-bottom: 30px; font-style: italic;">${rankTitle.split(' ').slice(1).join(' ')}</h2>
-      
-      <div style="width: 80%; height: 2px; background: linear-gradient(90deg, transparent, ${rankColor}, transparent); margin: 0 auto 30px auto;"></div>
-      
-      <p style="font-size: 1.3rem; color: #4a3b32; line-height: 1.8; margin-bottom: 30px; padding: 0 20px;">
-        Настоящим удостоверяется, что <br><strong style="font-size: 1.5rem; color: ${rankColor};">Юный сыщик</strong><br> ${rankText}
-      </p>
-      
-      <div style="display: inline-block; background: rgba(255,255,255,0.7); padding: 10px 30px; border-radius: 30px; border: 1px solid ${rankColor}; margin-bottom: 40px;">
-        <p style="font-size: 1.1rem; color: #14213d; margin: 0; font-family: 'Montserrat', sans-serif;">Ошибок: <strong>${totalMistakes}</strong></p>
-      </div>
-
-      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px; padding: 0 20px;">
-        <div style="text-align: left;">
-          <p style="font-size: 1rem; color: #94a3b8; margin: 0; font-family: 'Montserrat', sans-serif;">Дата выдачи:</p>
-          <p style="font-size: 1.2rem; font-weight: bold; color: #14213d; margin: 5px 0 0 0; font-family: 'Montserrat', sans-serif;">${new Date().toLocaleDateString()}</p>
+      <!-- Золотая рамка внутри -->
+      <div style="border: 3px solid #d4af37; padding: 40px 20px; position: relative; height: 100%;">
+        
+        <!-- Заголовок -->
+        <h1 style="font-size: 3.5rem; margin: 0 0 10px 0; font-weight: 900; text-transform: uppercase; letter-spacing: 5px; background: linear-gradient(to bottom, #fff7b0, #d4af37, #b8860b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">ДИПЛОМ</h1>
+        <h2 style="font-size: 1.2rem; margin-bottom: 30px; color: #d4af37; font-style: italic; font-weight: normal;">вручается</h2>
+        
+        <!-- Звание -->
+        <h3 style="font-size: 2rem; margin-bottom: 20px; color: #ffd700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);">${rankTitle}</h3>
+        
+        <!-- Текст -->
+        <p style="font-size: 1.2rem; line-height: 1.6; margin-bottom: 40px; color: #e0e0e0; padding: 0 20px;">
+          ${rankDesc}
+        </p>
+        
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; padding: 0 30px;">
+          <div style="text-align: left;">
+            <p style="font-size: 0.9rem; color: #d4af37; margin: 0;">Ошибок при расследовании:</p>
+            <p style="font-size: 1.5rem; font-weight: bold; color: #fff; margin: 5px 0 0 0;">${totalMistakes}</p>
+          </div>
+          
+          <!-- Печать -->
+          <div style="width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(circle, #d4af37, #8b6508); display: flex; justify-content: center; align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,0.5); border: 3px solid #ffd700; transform: rotate(-15deg);">
+             <div style="width: 85px; height: 85px; border: 2px dashed #3a0000; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2.5rem;">
+               ${isWin ? '🏅' : '🔒'}
+             </div>
+          </div>
         </div>
         
-        <div style="width: 100px; height: 100px; border: 4px solid ${sealColor}; border-radius: 50%; display: flex; justify-content: center; align-items: center; transform: rotate(-15deg); opacity: 0.8; position: relative;">
-           <div style="width: 85px; height: 85px; border: 2px dashed ${sealColor}; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2.5rem;">
-             ${showArtifact ? '🏅' : '🔒'}
-           </div>
+        <!-- Дата -->
+        <div style="margin-top: 40px; font-size: 0.9rem; color: #d4af37; border-top: 1px solid rgba(212, 175, 55, 0.3); padding-top: 15px;">
+          Дата выдачи: ${new Date().toLocaleDateString()}
         </div>
       </div>
       
-      <div style="margin-top: 50px; display: flex; gap: 15px; justify-content: center; font-family: 'Montserrat', sans-serif;">
-        <button class="btn" onclick="window.location.reload()" style="background: #0284c7; padding: 15px 30px;">Пройти заново</button>
-        <button class="btn" onclick="window.location.href='index.html'" style="background: transparent; border: 2px solid #0284c7; color: #0284c7; padding: 15px 30px;">На главную</button>
+      <!-- Кнопки -->
+      <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; font-family: 'Montserrat', sans-serif; flex-wrap: wrap;">
+        <button class="btn" onclick="window.location.reload()" style="background: #d4af37; color: #3a0000; font-weight: bold; padding: 15px 30px; border: none;">Пройти заново</button>
+        <button class="btn" onclick="window.location.href='index.html'" style="background: transparent; border: 2px solid #d4af37; color: #d4af37; padding: 15px 30px;">На главную</button>
+        <button class="btn" onclick="downloadDiploma()" style="background: #22c55e; color: white; font-weight: bold; padding: 15px 30px; width: 100%; border: none;">📥 Скачать диплом</button>
       </div>
     `;
     
     document.querySelector('.detective-page').appendChild(diplomaContainer);
     
-    if (showArtifact && typeof launchConfetti === 'function') launchConfetti();
+    if (isWin && typeof launchConfetti === 'function') launchConfetti();
   }
 }
 
@@ -352,3 +348,31 @@ function launchConfetti() {
 }
 
 initLevel();
+function downloadDiploma() {
+  const diploma = document.getElementById('diploma-container');
+  if (!diploma) return;
+
+  const btn = event.target;
+  const originalText = btn.innerHTML;
+  btn.innerHTML = "⏳ Генерация...";
+  btn.disabled = true;
+
+  html2canvas(diploma, {
+    scale: 2,
+    backgroundColor: '#fffbf0',
+    useCORS: true
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = 'diplom_detektiv.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    
+    btn.innerHTML = originalText;
+    btn.disabled = false;
+  }).catch(err => {
+    console.error("Ошибка:", err);
+    alert("Не удалось скачать. Сделайте скриншот.");
+    btn.innerHTML = originalText;
+    btn.disabled = false;
+  });
+}
