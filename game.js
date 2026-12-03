@@ -93,6 +93,7 @@ let currentLevel = 0;
 let currentQuestionIndex = 0;
 let collectedEvidence = 0;
 let answeredCorrectly = false;
+let totalMistakes = 0; // СЧЕТЧИК ОШИБОК
 
 const levelTitleEl = document.getElementById('levelTitle');
 const progressEl = document.getElementById('progress');
@@ -152,9 +153,10 @@ function checkAnswer(selectedIndex, btn) {
   const level = levels[currentLevel];
   const question = level.questions[currentQuestionIndex];
   
-  document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
-  
   if (selectedIndex === question.correct) {
+    // ПРАВИЛЬНЫЙ ОТВЕТ
+    answeredCorrectly = true;
+    document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
     btn.classList.add('correct');
     
     resultMessage.innerHTML = "✅ Верно! Улика найдена!";
@@ -178,45 +180,148 @@ function checkAnswer(selectedIndex, btn) {
       } else {
         currentQuestionIndex++;
         if (currentQuestionIndex < level.questions.length) {
+          answeredCorrectly = false;
           loadQuestion();
         }
       }
     }, 1500);
     
   } else {
+    // НЕПРАВИЛЬНЫЙ ОТВЕТ
     btn.classList.add('incorrect');
+    btn.disabled = true; // Блокируем навсегда
+    totalMistakes++; // Считаем ошибку
     
-    resultMessage.innerHTML = `❌ Ошибка!<br><span style="font-size: 0.95rem; font-weight: normal; margin-top: 5px; display: block;">${question.explanation}</span>`;
+    resultMessage.innerHTML = `❌ Ошибка! Попробуйте другой вариант.`;
     resultMessage.classList.add('show');
     resultMessage.style.background = "#fee2e2";
     resultMessage.style.color = "#991b1b";
     resultMessage.style.borderLeft = "5px solid #ef4444";
-    
-    setTimeout(() => {
-      btn.classList.remove('incorrect');
-      document.querySelectorAll('.option-btn').forEach(b => b.disabled = false);
-    }, 800);
   }
 }
 
 function finishLevel() {
-  resultMessage.innerHTML = "🕵️‍♂️ Дело раскрыто! Вы собрали все улики!";
-  resultMessage.classList.add('show');
-  resultMessage.style.background = "#fef3c7";
-  resultMessage.style.color = "#92400e";
-  resultMessage.style.borderLeft = "5px solid #f59e0b";
-  
   if (currentLevel < levels.length - 1) {
+    // Переход к следующему делу
+    resultMessage.innerHTML = "🕵️‍♂️ Дело раскрыто! Вы собрали все улики!";
+    resultMessage.classList.add('show');
+    resultMessage.style.background = "#fef3c7";
+    resultMessage.style.color = "#92400e";
+    resultMessage.style.borderLeft = "5px solid #f59e0b";
+    
     nextLevelBtn.style.display = 'block';
+    nextLevelBtn.textContent = "Следующее дело →";
     nextLevelBtn.onclick = () => {
       currentLevel++;
       initLevel();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
   } else {
-    nextLevelBtn.style.display = 'block';
-    nextLevelBtn.textContent = "Вы раскрыли все дела! 🏆";
-    nextLevelBtn.disabled = true;
+    // ФИНАЛ (7-е дело)
+    document.querySelector('.case-container').style.display = 'none';
+    
+    // Определяем звание и цвет в зависимости от ошибок
+    let rankTitle = "";
+    let rankColor = "";
+    let rankBorder = "";
+    let rankText = "";
+    let showArtifact = false;
+
+    if (totalMistakes === 0) {
+      rankTitle = "🏆 Настоящий детектив";
+      rankColor = "#b45309";
+      rankBorder = "10px solid #fbbf24";
+      rankText = "Вы прошли все испытания без единой ошибки! Золотая Бутса ваша. Вы — легенда спортивных расследований Жлобина!";
+      showArtifact = true;
+    } else if (totalMistakes <= 2) {
+      rankTitle = "🥈 Опытный сыщик";
+      rankColor = "#475569";
+      rankBorder = "10px solid #94a3b8";
+      rankText = "Отличная работа! Вы раскрыли все дела, допустив минимум ошибок. Артефакт открыт, но до идеала не хватило чуть-чуть.";
+      showArtifact = true;
+    } else {
+      rankTitle = "🥉 Юный стажёр";
+      rankColor = "#92400e";
+      rankBorder = "10px solid #b45309";
+      rankText = "Вы справились с делами, но допустили слишком много ошибок. Сейф с артефактом остался закрыт. Повторите теорию и попробуйте снова!";
+      showArtifact = false;
+    }
+
+    const diplomaContainer = document.createElement('div');
+    diplomaContainer.id = 'diploma-container';
+    diplomaContainer.style.cssText = `
+      text-align: center; padding: 40px; background: #ffffff; border-radius: 20px; 
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2); border: ${rankBorder}; 
+      max-width: 600px; margin: 0 auto; position: relative; animation: fadeIn 0.5s ease;
+    `;
+    
+    diplomaContainer.innerHTML = `
+      <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 3rem;">${showArtifact ? '🏆' : '🔒'}</div>
+      <h1 style="color: ${rankColor}; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900;">ДИПЛОМ</h1>
+      <h2 style="color: #14213d; font-size: 1.5rem; margin-bottom: 30px;">${rankTitle}</h2>
+      <p style="font-size: 1.1rem; color: #53627f; line-height: 1.6; margin-bottom: 20px;">
+        ${rankText}
+      </p>
+      <div style="background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 30px; border: 1px solid #e2e8f0;">
+        <p style="font-size: 1rem; color: #14213d; margin: 0;">Ошибок при расследовании: <strong>${totalMistakes}</strong></p>
+      </div>
+      <div style="border-top: 2px dashed #d9e2f2; padding-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="text-align: left;">
+          <p style="font-size: 0.9rem; color: #94a3b8; margin: 0;">Дата выдачи:</p>
+          <p style="font-size: 1.1rem; font-weight: bold; color: #14213d; margin: 5px 0 0 0;">${new Date().toLocaleDateString()}</p>
+        </div>
+        <div style="font-size: 4rem; color: ${showArtifact ? '#fbbf24' : '#cbd5e1'}; filter: drop-shadow(0 0 10px ${showArtifact ? 'rgba(251, 191, 36, 0.5)' : 'transparent'});">${showArtifact ? '🏅' : '📚'}</div>
+      </div>
+      <button class="btn" onclick="window.location.reload()" style="margin-top: 30px; width: 100%; background: #0284c7;">Пройти заново</button>
+      <button class="btn" onclick="window.location.href='index.html'" style="margin-top: 10px; width: 100%; background: transparent; border: 2px solid #0284c7; color: #0284c7;">На главную</button>
+    `;
+    
+    document.querySelector('.detective-page').appendChild(diplomaContainer);
+    
+    // Запускаем салют только если артефакт открыт (без ошибок или с 1-2)
+    if (showArtifact && typeof launchConfetti === 'function') launchConfetti();
+  }
+}
+
+// Функция для запуска салюта (если ее нет в этом файле, она должна быть подключена)
+function launchConfetti() {
+  const container = document.getElementById('confetti-container');
+  if (!container) {
+    // Если контейнера нет, создаем его
+    const newContainer = document.createElement('div');
+    newContainer.id = 'confetti-container';
+    newContainer.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden;';
+    document.body.appendChild(newContainer);
+    return launchConfetti(); // Вызываем функцию снова, когда контейнер создан
+  }
+  
+  const colors = ['#fbbf24', '#f87171', '#34d399', '#60a5fa', '#a78bfa', '#fbcfe8'];
+  
+  for (let i = 0; i < 100; i++) {
+    const confetti = document.createElement('div');
+    confetti.style.position = 'absolute';
+    confetti.style.width = Math.random() * 10 + 5 + 'px';
+    confetti.style.height = Math.random() * 10 + 5 + 'px';
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.top = '-20px';
+    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+    
+    const duration = Math.random() * 3 + 2;
+    const delay = Math.random() * 2;
+    
+    confetti.animate([
+      { transform: `translate3d(0,0,0) rotate(0deg)`, opacity: 1 },
+      { transform: `translate3d(${Math.random() * 200 - 100}px, 100vh, 0) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+    ], {
+      duration: duration * 1000,
+      delay: delay * 1000,
+      easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      fill: 'forwards'
+    });
+    
+    container.appendChild(confetti);
+    setTimeout(() => confetti.remove(), (duration + delay) * 1000);
   }
 }
 
