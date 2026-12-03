@@ -138,23 +138,28 @@ function loadQuestion() {
   questionTextEl.textContent = question.text;
   optionsContainer.innerHTML = '';
   
-  question.options.forEach((option, index) => {
+  // ЛОГИКА ПЕРЕМЕШИВАНИЯ
+  let answers = question.options.map((text, index) => ({ text, isCorrect: index === question.correct }));
+  for (let i = answers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [answers[i], answers[j]] = [answers[j], answers[i]];
+  }
+  
+  answers.forEach((ansObj) => {
     const btn = document.createElement('button');
     btn.className = 'option-btn';
-    btn.textContent = option;
-    btn.onclick = () => checkAnswer(index, btn);
+    btn.textContent = ansObj.text;
+    btn.onclick = () => checkAnswer(ansObj.isCorrect, btn, question.explanation);
     optionsContainer.appendChild(btn);
   });
 }
 
-function checkAnswer(selectedIndex, btn) {
+function checkAnswer(isCorrect, btn, explanation) {
   if (answeredCorrectly) return;
   
   const level = levels[currentLevel];
-  const question = level.questions[currentQuestionIndex];
   
-  if (selectedIndex === question.correct) {
-    // ПРАВИЛЬНЫЙ ОТВЕТ
+  if (isCorrect) {
     answeredCorrectly = true;
     document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
     btn.classList.add('correct');
@@ -187,10 +192,9 @@ function checkAnswer(selectedIndex, btn) {
     }, 1500);
     
   } else {
-    // НЕПРАВИЛЬНЫЙ ОТВЕТ
     btn.classList.add('incorrect');
-    btn.disabled = true; // Блокируем навсегда
-    totalMistakes++; // Считаем ошибку
+    btn.disabled = true;
+    totalMistakes++;
     
     resultMessage.innerHTML = `❌ Ошибка! Попробуйте другой вариант.`;
     resultMessage.classList.add('show');
@@ -202,7 +206,6 @@ function checkAnswer(selectedIndex, btn) {
 
 function finishLevel() {
   if (currentLevel < levels.length - 1) {
-    // Переход к следующему делу
     resultMessage.innerHTML = "🕵️‍♂️ Дело раскрыто! Вы собрали все улики!";
     resultMessage.classList.add('show');
     resultMessage.style.background = "#fef3c7";
@@ -220,65 +223,88 @@ function finishLevel() {
     // ФИНАЛ (7-е дело)
     document.querySelector('.case-container').style.display = 'none';
     
-    // Определяем звание и цвет в зависимости от ошибок
     let rankTitle = "";
     let rankColor = "";
     let rankBorder = "";
     let rankText = "";
     let showArtifact = false;
+    let sealColor = "#94a3b8";
 
     if (totalMistakes === 0) {
       rankTitle = "🏆 Настоящий детектив";
       rankColor = "#b45309";
-      rankBorder = "10px solid #fbbf24";
+      rankBorder = "12px solid #fbbf24";
       rankText = "Вы прошли все испытания без единой ошибки! Золотая Бутса ваша. Вы — легенда спортивных расследований Жлобина!";
       showArtifact = true;
+      sealColor = "#fbbf24";
     } else if (totalMistakes <= 2) {
       rankTitle = "🥈 Опытный сыщик";
       rankColor = "#475569";
-      rankBorder = "10px solid #94a3b8";
+      rankBorder = "12px solid #94a3b8";
       rankText = "Отличная работа! Вы раскрыли все дела, допустив минимум ошибок. Артефакт открыт, но до идеала не хватило чуть-чуть.";
       showArtifact = true;
+      sealColor = "#94a3b8";
     } else {
       rankTitle = "🥉 Юный стажёр";
       rankColor = "#92400e";
-      rankBorder = "10px solid #b45309";
+      rankBorder = "12px solid #b45309";
       rankText = "Вы справились с делами, но допустили слишком много ошибок. Сейф с артефактом остался закрыт. Повторите теорию и попробуйте снова!";
       showArtifact = false;
+      sealColor = "#b45309";
     }
 
     const diplomaContainer = document.createElement('div');
     diplomaContainer.id = 'diploma-container';
     diplomaContainer.style.cssText = `
-      text-align: center; padding: 40px; background: #ffffff; border-radius: 20px; 
-      box-shadow: 0 10px 40px rgba(0,0,0,0.2); border: ${rankBorder}; 
-      max-width: 600px; margin: 0 auto; position: relative; animation: fadeIn 0.5s ease;
+      text-align: center; padding: 60px 40px; 
+      background: #fffbf0; 
+      background-image: radial-gradient(#f0e6d2 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-radius: 4px; 
+      box-shadow: 0 15px 50px rgba(0,0,0,0.3), inset 0 0 40px rgba(0,0,0,0.05); 
+      border: ${rankBorder}; 
+      max-width: 650px; margin: 0 auto; position: relative; 
+      animation: fadeIn 0.8s ease;
+      font-family: 'Times New Roman', serif;
     `;
     
     diplomaContainer.innerHTML = `
-      <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 3rem;">${showArtifact ? '🏆' : '🔒'}</div>
-      <h1 style="color: ${rankColor}; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900;">ДИПЛОМ</h1>
-      <h2 style="color: #14213d; font-size: 1.5rem; margin-bottom: 30px;">${rankTitle}</h2>
-      <p style="font-size: 1.1rem; color: #53627f; line-height: 1.6; margin-bottom: 20px;">
-        ${rankText}
+      <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 120px; height: 40px; background: ${rankColor}; border-radius: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; font-family: 'Montserrat', sans-serif; letter-spacing: 2px;">ДИПЛОМ</div>
+      
+      <h1 style="color: ${rankColor}; font-size: 3rem; margin: 30px 0 10px 0; font-weight: 900; text-transform: uppercase; letter-spacing: 4px; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">${rankTitle.split(' ')[0]}</h1>
+      <h2 style="color: #14213d; font-size: 1.8rem; margin-bottom: 30px; font-style: italic;">${rankTitle.split(' ').slice(1).join(' ')}</h2>
+      
+      <div style="width: 80%; height: 2px; background: linear-gradient(90deg, transparent, ${rankColor}, transparent); margin: 0 auto 30px auto;"></div>
+      
+      <p style="font-size: 1.3rem; color: #4a3b32; line-height: 1.8; margin-bottom: 30px; padding: 0 20px;">
+        Настоящим удостоверяется, что <br><strong style="font-size: 1.5rem; color: ${rankColor};">Юный сыщик</strong><br> ${rankText}
       </p>
-      <div style="background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 30px; border: 1px solid #e2e8f0;">
-        <p style="font-size: 1rem; color: #14213d; margin: 0;">Ошибок при расследовании: <strong>${totalMistakes}</strong></p>
+      
+      <div style="display: inline-block; background: rgba(255,255,255,0.7); padding: 10px 30px; border-radius: 30px; border: 1px solid ${rankColor}; margin-bottom: 40px;">
+        <p style="font-size: 1.1rem; color: #14213d; margin: 0; font-family: 'Montserrat', sans-serif;">Ошибок: <strong>${totalMistakes}</strong></p>
       </div>
-      <div style="border-top: 2px dashed #d9e2f2; padding-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px; padding: 0 20px;">
         <div style="text-align: left;">
-          <p style="font-size: 0.9rem; color: #94a3b8; margin: 0;">Дата выдачи:</p>
-          <p style="font-size: 1.1rem; font-weight: bold; color: #14213d; margin: 5px 0 0 0;">${new Date().toLocaleDateString()}</p>
+          <p style="font-size: 1rem; color: #94a3b8; margin: 0; font-family: 'Montserrat', sans-serif;">Дата выдачи:</p>
+          <p style="font-size: 1.2rem; font-weight: bold; color: #14213d; margin: 5px 0 0 0; font-family: 'Montserrat', sans-serif;">${new Date().toLocaleDateString()}</p>
         </div>
-        <div style="font-size: 4rem; color: ${showArtifact ? '#fbbf24' : '#cbd5e1'}; filter: drop-shadow(0 0 10px ${showArtifact ? 'rgba(251, 191, 36, 0.5)' : 'transparent'});">${showArtifact ? '🏅' : '📚'}</div>
+        
+        <div style="width: 100px; height: 100px; border: 4px solid ${sealColor}; border-radius: 50%; display: flex; justify-content: center; align-items: center; transform: rotate(-15deg); opacity: 0.8; position: relative;">
+           <div style="width: 85px; height: 85px; border: 2px dashed ${sealColor}; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2.5rem;">
+             ${showArtifact ? '🏅' : '🔒'}
+           </div>
+        </div>
       </div>
-      <button class="btn" onclick="window.location.reload()" style="margin-top: 30px; width: 100%; background: #0284c7;">Пройти заново</button>
-      <button class="btn" onclick="window.location.href='index.html'" style="margin-top: 10px; width: 100%; background: transparent; border: 2px solid #0284c7; color: #0284c7;">На главную</button>
+      
+      <div style="margin-top: 50px; display: flex; gap: 15px; justify-content: center; font-family: 'Montserrat', sans-serif;">
+        <button class="btn" onclick="window.location.reload()" style="background: #0284c7; padding: 15px 30px;">Пройти заново</button>
+        <button class="btn" onclick="window.location.href='index.html'" style="background: transparent; border: 2px solid #0284c7; color: #0284c7; padding: 15px 30px;">На главную</button>
+      </div>
     `;
     
     document.querySelector('.detective-page').appendChild(diplomaContainer);
     
-    // Запускаем салют только если артефакт открыт (без ошибок или с 1-2)
     if (showArtifact && typeof launchConfetti === 'function') launchConfetti();
   }
 }
