@@ -3466,17 +3466,13 @@ window.renderQuizQuestions = function(blockKey, topicId) {
     
     const optionsWrap = document.createElement('div');
     
-    // --- ЛОГИКА ПЕРЕМЕШИВАНИЯ ---
-    // Создаем массив объектов { text: "ответ", isCorrect: true/false }
+    // Перемешиваем ответы
     let answers = q.a.map((text, index) => ({ text, isCorrect: index === q.correct }));
-    
-    // Перемешиваем массив (алгоритм Фишера-Йетса)
     for (let i = answers.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [answers[i], answers[j]] = [answers[j], answers[i]];
     }
-    
-    // Выводим перемешанные варианты
+
     answers.forEach((ansObj) => {
       const opt = document.createElement('div');
       opt.className = 'quiz-option';
@@ -3494,7 +3490,6 @@ window.renderQuizQuestions = function(blockKey, topicId) {
           score++;
         } else {
           opt.classList.add('incorrect');
-          // Находим правильный ответ и подсвечиваем его
           allOpts.forEach((o, idx) => {
             if (answers[idx].isCorrect) o.classList.add('correct');
           });
@@ -3507,43 +3502,43 @@ window.renderQuizQuestions = function(blockKey, topicId) {
           qEl.appendChild(explDiv);
         }
         
-                 answered++;
-          if (answered === topic.questions.length) {
-            // Логика подсчета ранга
-            let rankTitle = "";
-            let rankColor = "";
-            let rankEmoji = "";
+        answered++;
+        if (answered === topic.questions.length) {
+          let rankTitle = "";
+          let rankColor = "";
+          let rankEmoji = "";
 
-            if (score === topic.questions.length) {
-              rankTitle = "Настоящий олимпиец!";
-              rankColor = "#fbbf24"; // Золотой
-              rankEmoji = "🏆";
-            } else if (score >= topic.questions.length * 0.8) {
-              rankTitle = "Отличный результат!";
-              rankColor = "#fbbf24"; // Золотой
-              rankEmoji = "🥇";
-            } else if (score >= topic.questions.length * 0.5) {
-              rankTitle = "Хорошо, но есть куда расти.";
-              rankColor = "#94a3b8"; // Серебряный
-              rankEmoji = "🥈";
-            } else {
-              rankTitle = "Стоит повторить теорию.";
-              rankColor = "#b45309"; // Бронзовый
-              rankEmoji = "🥉";
-            }
-
-            // Выводим красивый финал
-            resultEl.innerHTML = `
-              <div style="margin-top: 30px; padding: 20px; background: var(--bg-alt); border-radius: 16px; border: 2px dashed ${rankColor}; text-align: center;">
-                <div style="font-size: 3rem; margin-bottom: 10px;">${rankEmoji}</div>
-                <h3 style="color: ${rankColor}; margin-bottom: 10px; font-size: 1.5rem;">${rankTitle}</h3>
-                <p style="font-size: 1.2rem; font-weight: bold; color: var(--text);">Результат: ${score} из ${topic.questions.length}</p>
-                <button class="btn" style="margin-top: 20px; background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer;" onclick="renderQuizQuestions('${blockKey}', '${topicId}')">
-                  🔄 Пройти еще раз
-                </button>
-              </div>
-            `;
+          if (score === topic.questions.length) {
+            rankTitle = "Настоящий олимпиец!";
+            rankColor = "#fbbf24";
+            rankEmoji = "🏆";
+          } else if (score >= topic.questions.length * 0.8) {
+            rankTitle = "Отличный результат!";
+            rankColor = "#fbbf24";
+            rankEmoji = "🥇";
+          } else if (score >= topic.questions.length * 0.5) {
+            rankTitle = "Хорошо, но есть куда расти.";
+            rankColor = "#94a3b8";
+            rankEmoji = "🥈";
+          } else {
+            rankTitle = "Стоит повторить теорию.";
+            rankColor = "#b45309";
+            rankEmoji = "🥉";
           }
+
+          resultEl.innerHTML = `
+            <div style="margin-top: 30px; padding: 20px; background: var(--bg-alt); border-radius: 16px; border: 2px dashed ${rankColor}; text-align: center;">
+              <div style="font-size: 3rem; margin-bottom: 10px;">${rankEmoji}</div>
+              <h3 style="color: ${rankColor}; margin-bottom: 10px; font-size: 1.5rem;">${rankTitle}</h3>
+              <p style="font-size: 1.2rem; font-weight: bold; color: var(--text);">Результат: ${score} из ${topic.questions.length}</p>
+              <button class="btn" style="margin-top: 20px; background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer;" onclick="renderQuizQuestions('${blockKey}', '${topicId}')">
+                🔄 Пройти еще раз
+              </button>
+            </div>
+          `;
+        }
+      });
+      
       optionsWrap.appendChild(opt);
     });
     
