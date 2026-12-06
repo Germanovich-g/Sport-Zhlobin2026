@@ -3968,3 +3968,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, 1000);
 });
+// Автоматическое открытие вкладки по хешу в ссылке (для QR-кодов)
+window.addEventListener('load', () => {
+  const hash = window.location.hash.replace('#', '');
+  if (hash) {
+    const targetLink = document.querySelector(`[data-page-link="${hash}"]`);
+    if (targetLink) {
+      targetLink.click();
+    }
+  }
+});
