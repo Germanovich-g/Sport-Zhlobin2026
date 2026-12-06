@@ -3968,13 +3968,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, 1000);
 });
-// Автоматическое открытие вкладки по хешу в ссылке (для QR-кодов)
-window.addEventListener('load', () => {
-  const hash = window.location.hash.replace('#', '');
-  if (hash) {
-    const targetLink = document.querySelector(`[data-page-link="${hash}"]`);
-    if (targetLink) {
-      targetLink.click();
+// Автоматическое открытие вкладки по параметру в ссылке (для QR-кодов)
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const page = urlParams.get('page');
+    if (page) {
+      // Ищем все ссылки с data-page-link
+      const links = document.querySelectorAll('[data-page-link]');
+      links.forEach(link => {
+        if (link.dataset.pageLink === page) {
+          link.click(); // Программно "нажимаем" на нужную ссылку
+        }
+      });
     }
-  }
+  }, 500); // Небольшая задержка, чтобы сайт успел загрузить меню
 });
