@@ -6,7 +6,6 @@
   <title>Своя игра | Жлобин-Спорт</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    /* Базовые стили */
     * { box-sizing: border-box; }
     body { 
       background: radial-gradient(circle at center, #1e3a8a 0%, #0f172a 100%); 
@@ -14,7 +13,6 @@
       margin: 0; padding: 0; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
     }
     
-    /* Шапка */
     .header { 
       width: 100%; padding: 15px 30px; background: rgba(0,0,0,0.5); 
       display: flex; justify-content: space-between; align-items: center; 
@@ -24,7 +22,6 @@
     .header a:hover { color: #fff; text-shadow: 0 0 10px #fbbf24; }
     .header h1 { margin: 0; font-size: 1.8rem; color: #fff; letter-spacing: 3px; text-shadow: 0 0 15px rgba(251,191,36,0.5); text-transform: uppercase; }
 
-    /* Панель счета */
     .score-panel {
       display: flex; justify-content: center; gap: 40px; margin: 20px auto; width: 90%; max-width: 1000px;
     }
@@ -39,7 +36,6 @@
     .team-score.active h3 { color: #fbbf24; }
     .team-score .points { font-size: 2.5rem; font-weight: 900; margin: 0; }
 
-    /* Табло */
     .game-board {
       display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; 
       max-width: 1300px; width: 95%; margin: 0 auto 30px; flex-grow: 1;
@@ -68,7 +64,6 @@
       cursor: default; pointer-events: none; box-shadow: none; opacity: 0.3; transform: scale(0.95);
     }
 
-    /* Модальное окно вопроса */
     .modal {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(15, 23, 42, 0.95); display: none; flex-direction: column;
@@ -85,7 +80,6 @@
       position: relative;
     }
     
-    /* Таймер */
     .timer-circle {
       position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
       width: 80px; height: 80px; background: #0f172a; border: 4px solid #fbbf24; border-radius: 50%;
@@ -102,7 +96,6 @@
     .answer-text { font-size: 1.8rem; color: #fbbf24; font-weight: 900; margin-bottom: 30px; display: none; text-shadow: 0 0 20px rgba(251,191,36,0.5); }
     .answer-text.show { display: block; animation: fadeInUp 0.5s ease; }
 
-    /* Кнопки */
     .btn-group { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
     .btn { 
       padding: 15px 35px; font-size: 1.1rem; font-weight: 800; border-radius: 12px; 
@@ -110,19 +103,34 @@
     }
     .btn-show { background: #fbbf24; color: #0f172a; box-shadow: 0 5px 15px rgba(251,191,36,0.4); }
     .btn-show:hover { background: #f59e0b; transform: translateY(-2px); }
-    
     .btn-correct { background: #22c55e; color: #fff; box-shadow: 0 5px 15px rgba(34,197,94,0.4); }
     .btn-correct:hover { background: #16a34a; transform: translateY(-2px); }
-    
     .btn-wrong { background: #ef4444; color: #fff; box-shadow: 0 5px 15px rgba(239,68,68,0.4); }
     .btn-wrong:hover { background: #dc2626; transform: translateY(-2px); }
 
-    /* Анимации */
+    /* Экран победы */
+    .winner-modal {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.98); display: none; flex-direction: column;
+      justify-content: center; align-items: center; z-index: 200; padding: 20px; box-sizing: border-box;
+      backdrop-filter: blur(15px);
+    }
+    .winner-modal.open { display: flex; animation: fadeIn 0.5s ease; }
+    .winner-box {
+      background: linear-gradient(160deg, #172554 0%, #0f172a 100%);
+      border: 4px solid #fbbf24; border-radius: 24px; padding: 50px; max-width: 700px; width: 100%;
+      text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 50px rgba(251, 191, 36, 0.3);
+    }
+    .winner-box .trophy { font-size: 6rem; margin-bottom: 20px; filter: drop-shadow(0 0 20px rgba(251,191,36,0.6)); }
+    .winner-box h1 { font-size: 2.5rem; color: #fbbf24; margin-bottom: 10px; }
+    .winner-box p { font-size: 1.3rem; color: #e2e8f0; margin-bottom: 30px; }
+    .winner-box .final-score { font-size: 3rem; font-weight: 900; color: #fff; margin-bottom: 30px; }
+    .btn-restart { background: #3b82f6; color: #fff; padding: 15px 40px; font-size: 1.2rem; }
+
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes pulseRed { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
 
-    /* Адаптив */
     @media (max-width: 992px) {
       .game-board { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .cell { font-size: 1.4rem; padding: 15px 5px; }
@@ -140,7 +148,6 @@
     <div style="width: 100px;"></div>
   </div>
 
-  <!-- Панель счета команд -->
   <div class="score-panel">
     <div class="team-score active" id="team1">
       <h3>Команда 1</h3>
@@ -152,18 +159,15 @@
     </div>
   </div>
 
-  <div class="game-board" id="gameBoard">
-    <!-- Табло генерируется в JS -->
-  </div>
+  <div class="game-board" id="gameBoard"></div>
 
-  <!-- Модальное окно -->
+  <!-- Модалка вопроса -->
   <div class="modal" id="questionModal">
     <div class="question-box">
       <div class="timer-circle" id="timerDisplay">60</div>
       <div class="price-badge" id="priceBadge">100</div>
       <h2 id="questionText">Текст вопроса</h2>
       <div class="answer-text" id="answerText">Ответ</div>
-      
       <div class="btn-group" id="btnGroup">
         <button class="btn btn-show" id="showAnswerBtn" onclick="showAnswer()">Показать ответ</button>
         <button class="btn btn-correct" id="correctBtn" onclick="scorePoints(true)" style="display: none;">✅ Верно</button>
@@ -172,8 +176,18 @@
     </div>
   </div>
 
+  <!-- Модалка победы -->
+  <div class="winner-modal" id="winnerModal">
+    <div class="winner-box">
+      <div class="trophy">🏆</div>
+      <h1>Игра окончена!</h1>
+      <p>Победила команда:</p>
+      <div class="final-score" id="winnerText">Команда 1</div>
+      <button class="btn btn-restart" onclick="restartGame()">Играть снова</button>
+    </div>
+  </div>
+
   <script>
-    // Категории и вопросы (6 категорий по 5 вопросов = 30 вопросов)
     const categories = [
       { name: "Спортсмены", questions: [
         { price: 100, q: "Кто из жлобинских спортсменов стал олимпийским чемпионом по метанию молота в 1960 году?", a: "Василий Руденков" },
@@ -221,18 +235,17 @@
 
     let currentQuestion = null;
     let currentCell = null;
-    let currentTeam = 1; // 1 или 2
+    let currentTeam = 1;
     let scoreTeam1 = 0;
     let scoreTeam2 = 0;
     let timerInterval = null;
     let timeLeft = 60;
+    let questionsLeft = 30;
 
-    // Инициализация табло
     function initBoard() {
       const board = document.getElementById('gameBoard');
       board.innerHTML = '';
 
-      // Заголовки
       categories.forEach(cat => {
         const header = document.createElement('div');
         header.className = 'cell header-cell';
@@ -240,7 +253,6 @@
         board.appendChild(header);
       });
 
-      // Вопросы (по 5 рядов)
       for (let i = 0; i < 5; i++) {
         categories.forEach(cat => {
           const q = cat.questions[i];
@@ -253,7 +265,6 @@
       }
     }
 
-    // Открытие вопроса
     function openQuestion(question, cell) {
       currentQuestion = question;
       currentCell = cell;
@@ -268,31 +279,23 @@
       document.getElementById('wrongBtn').style.display = 'none';
       
       document.getElementById('questionModal').classList.add('open');
-      
-      // Запуск таймера
       startTimer();
     }
 
-    // Таймер
     function startTimer() {
       if (timerInterval) clearInterval(timerInterval);
       timeLeft = 60;
       updateTimerDisplay();
-      
       const timerEl = document.getElementById('timerDisplay');
       timerEl.classList.remove('warning');
       
       timerInterval = setInterval(() => {
         timeLeft--;
         updateTimerDisplay();
-        
-        if (timeLeft <= 10) {
-          timerEl.classList.add('warning');
-        }
-        
+        if (timeLeft <= 10) timerEl.classList.add('warning');
         if (timeLeft <= 0) {
           clearInterval(timerInterval);
-          showAnswer(); // Время вышло — автоматически показываем ответ
+          showAnswer();
         }
       }, 1000);
     }
@@ -301,7 +304,6 @@
       document.getElementById('timerDisplay').textContent = timeLeft;
     }
 
-    // Показать ответ
     function showAnswer() {
       clearInterval(timerInterval);
       document.getElementById('answerText').classList.add('show');
@@ -310,7 +312,6 @@
       document.getElementById('wrongBtn').style.display = 'inline-block';
     }
 
-    // Начисление очков
     function scorePoints(isCorrect) {
       if (isCorrect) {
         if (currentTeam === 1) {
@@ -322,20 +323,21 @@
         }
       }
       
-      // Закрываем вопрос
       currentCell.classList.add('disabled');
       currentCell.textContent = '';
       document.getElementById('questionModal').classList.remove('open');
       
-      // Передача хода
-      switchTurn();
+      questionsLeft--;
+      if (questionsLeft <= 0) {
+        showWinner();
+      } else {
+        switchTurn();
+      }
     }
 
-    // Смена команды
     function switchTurn() {
       const team1El = document.getElementById('team1');
       const team2El = document.getElementById('team2');
-      
       if (currentTeam === 1) {
         currentTeam = 2;
         team1El.classList.remove('active');
@@ -345,6 +347,36 @@
         team2El.classList.remove('active');
         team1El.classList.add('active');
       }
+    }
+
+    function showWinner() {
+      const winnerModal = document.getElementById('winnerModal');
+      const winnerText = document.getElementById('winnerText');
+      
+      if (scoreTeam1 > scoreTeam2) {
+        winnerText.textContent = `Команда 1 (${scoreTeam1} очков)`;
+      } else if (scoreTeam2 > scoreTeam1) {
+        winnerText.textContent = `Команда 2 (${scoreTeam2} очков)`;
+      } else {
+        winnerText.textContent = `Ничья (${scoreTeam1} : ${scoreTeam2})`;
+      }
+      
+      winnerModal.classList.add('open');
+    }
+
+    function restartGame() {
+      scoreTeam1 = 0;
+      scoreTeam2 = 0;
+      currentTeam = 1;
+      questionsLeft = 30;
+      
+      document.getElementById('score1').textContent = '0';
+      document.getElementById('score2').textContent = '0';
+      document.getElementById('team1').classList.add('active');
+      document.getElementById('team2').classList.remove('active');
+      document.getElementById('winnerModal').classList.remove('open');
+      
+      initBoard();
     }
 
     initBoard();
